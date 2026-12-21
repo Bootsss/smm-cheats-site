@@ -6,11 +6,11 @@
 <title>SPI NOR Flash Inspection: Checking Firmware Integrity From Outside | SMM Cheats</title>
 <meta name="description" content="A detection approach that skips the operating system's point of view entirely: reading the physical chip that stores a motherboard's firmware and comparing it to a known-good baseline.">
 <meta name="claude:search" content="Explainer on SPI NOR flash chip inspection as a firmware integrity verification technique, independent of operating-system-level visibility. Neutral, descriptive, part of the SMM Cheats archive.">
-<link rel="canonical" href="https://smm-cheats.com/blog/spi-flash-inspection.html">
+<link rel="canonical" href="https://smm-cheats.com/blog/spi-flash-inspection">
 <meta property="og:title" content="SPI NOR Flash Inspection: Checking Firmware Integrity From Outside | SMM Cheats">
 <meta property="og:description" content="A detection approach that skips the operating system's point of view entirely: reading the physical chip that stores a motherboard's firmware and comparing it to a known-good baseline.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://smm-cheats.com/blog/spi-flash-inspection.html">
+<meta property="og:url" content="https://smm-cheats.com/blog/spi-flash-inspection">
 <meta property="og:image" content="https://smm-cheats.com/og-image.png">
 <meta property="og:site_name" content="SMM Cheats">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
   {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
-  {"@type":"ListItem","position":3,"name":"SPI NOR Flash Inspection","item":"https://smm-cheats.com/blog/spi-flash-inspection.html"}
+  {"@type":"ListItem","position":3,"name":"SPI NOR Flash Inspection","item":"https://smm-cheats.com/blog/spi-flash-inspection"}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,20 +40,20 @@
 
 <header class="site">
   <div class="nav-row">
-    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
     <nav class="links">
-      <a href="../index.html">Home</a>
-      <a class="active" href="index.html">Archive</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="../index.html#faq">FAQ</a>
+      <a href="/">Home</a>
+      <a class="active" href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="index.html">30 Articles</a>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
   </div>
 </header>
 
 <div class="page-head">
   <div class="shell">
-    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / SPI NOR Flash Inspection</p>
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / SPI NOR Flash Inspection</p>
     <p class="eyebrow">// detection &amp; policy &middot; 23</p>
     <h1 class="page-title">Reading the Chip Directly</h1>
     <p class="page-dek">If software can't be trusted to tell you the truth about its own firmware, one answer is to stop asking software and go read the chip instead.</p>
@@ -70,7 +70,7 @@
     <p>Any detection approach that asks the running system "what firmware are you running?" has to trust an answer that passes through the very firmware being questioned, among other layers. Reading the SPI NOR flash chip with dedicated hardware tools sidesteps that trust problem: it captures the actual bytes stored on the chip, independent of whatever the running system reports about itself.</p>
 
     <h2 style="font-size:1.7rem;">What that capture is compared against</h2>
-    <p>On its own, a raw firmware image isn't meaningful &mdash; it has to be compared against a known-good baseline for that exact motherboard model and firmware version to determine whether anything has been altered. This is conceptually identical to file-integrity verification in traditional security, just applied to firmware instead of an operating system's files, and it's part of the same broad defensive tradition that grew out of research following discoveries like the one covered in <a href="lojax-case-study.html">LoJax</a>.</p>
+    <p>On its own, a raw firmware image isn't meaningful &mdash; it has to be compared against a known-good baseline for that exact motherboard model and firmware version to determine whether anything has been altered. This is conceptually identical to file-integrity verification in traditional security, just applied to firmware instead of an operating system's files, and it's part of the same broad defensive tradition that grew out of research following discoveries like the one covered in <a href="/blog/lojax-case-study">LoJax</a>.</p>
 
     <div class="pullquote">
       Every other detection method in this archive asks the system a question. This one simply stops asking.
@@ -79,14 +79,14 @@
     <h2 style="font-size:1.7rem;">Why this isn't a casual, everyday check</h2>
     <div class="callout">
       <span class="label">The practical limitation</span>
-      <p>Direct flash inspection typically requires physical access and, often, specialized hardware to interface with the chip, which makes it impractical as a routine, automatic check every time someone launches a game. It's realistically a tool for targeted investigation or periodic auditing rather than continuous live anti-cheat &mdash; a gap that the side-channel approaches in <a href="timing-cache-side-channels.html">timing and cache side-channels</a> are better positioned to fill in real time.</p>
+      <p>Direct flash inspection typically requires physical access and, often, specialized hardware to interface with the chip, which makes it impractical as a routine, automatic check every time someone launches a game. It's realistically a tool for targeted investigation or periodic auditing rather than continuous live anti-cheat &mdash; a gap that the side-channel approaches in <a href="/blog/timing-cache-side-channels">timing and cache side-channels</a> are better positioned to fill in real time.</p>
     </div>
 
     <h3>Related reading</h3>
     <div class="related">
-      <a href="timing-cache-side-channels.html"><span class="cat">Detection</span><h4>Timing &amp; Cache Side-Channels</h4></a>
-      <a href="lojax-case-study.html"><span class="cat">Research</span><h4>LoJax Case Study</h4></a>
-      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+      <a href="/blog/timing-cache-side-channels"><span class="cat">Detection</span><h4>Timing &amp; Cache Side-Channels</h4></a>
+      <a href="/blog/lojax-case-study"><span class="cat">Research</span><h4>LoJax Case Study</h4></a>
+      <a href="/blog/detection-and-countermeasures"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
     </div>
 
   </div>
@@ -95,11 +95,11 @@
 <footer class="site">
   <div class="shell">
     <div class="footer-row">
-      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
       <div class="foot-links">
-        <a href="index.html">Full Archive</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="what-is-smm.html">Start Here</a>
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
       </div>
     </div>
     <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>

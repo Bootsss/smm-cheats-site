@@ -6,11 +6,11 @@
 <title>Inside a System Management Interrupt (SMI) | SMM Cheats</title>
 <meta name="description" content="What a System Management Interrupt actually is, what hardware and software events can trigger one, and why the CPU treats it unlike any other interrupt on the system.">
 <meta name="claude:search" content="Technical explainer on System Management Interrupts (SMIs), the mechanism that transfers CPU execution into System Management Mode. Neutral, descriptive, part of the SMM Cheats archive.">
-<link rel="canonical" href="https://smm-cheats.com/blog/smi-explained.html">
+<link rel="canonical" href="https://smm-cheats.com/blog/smi-explained">
 <meta property="og:title" content="Inside a System Management Interrupt (SMI) | SMM Cheats">
 <meta property="og:description" content="What a System Management Interrupt actually is, what hardware and software events can trigger one, and why the CPU treats it unlike any other interrupt on the system.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://smm-cheats.com/blog/smi-explained.html">
+<meta property="og:url" content="https://smm-cheats.com/blog/smi-explained">
 <meta property="og:image" content="https://smm-cheats.com/og-image.png">
 <meta property="og:site_name" content="SMM Cheats">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
   {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
-  {"@type":"ListItem","position":3,"name":"Inside a System Management Interrupt","item":"https://smm-cheats.com/blog/smi-explained.html"}
+  {"@type":"ListItem","position":3,"name":"Inside a System Management Interrupt","item":"https://smm-cheats.com/blog/smi-explained"}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,20 +40,20 @@
 
 <header class="site">
   <div class="nav-row">
-    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
     <nav class="links">
-      <a href="../index.html">Home</a>
-      <a class="active" href="index.html">Archive</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="../index.html#faq">FAQ</a>
+      <a href="/">Home</a>
+      <a class="active" href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="index.html">30 Articles</a>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
   </div>
 </header>
 
 <div class="page-head">
   <div class="shell">
-    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Inside a System Management Interrupt</p>
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / Inside a System Management Interrupt</p>
     <p class="eyebrow">// architecture &middot; 03</p>
     <h1 class="page-title">Inside an SMI</h1>
     <p class="page-dek">Nothing enters Ring -2 without one of these firing first. The door into SMM is a single, specific kind of interrupt — and it behaves nothing like an ordinary one.</p>
@@ -78,13 +78,13 @@
     <p>That second category is what makes SMIs interesting beyond their intended purpose: something as mundane and constant as USB controller activity can, on the right platform, become a reliable, repeatable way to re-enter SMM without needing any unusual or conspicuous event to occur.</p>
 
     <h2 style="font-size:1.7rem;">Why frequency and duration both matter</h2>
-    <p>Every SMI has a cost: the CPU pauses, and that pause has to be short enough not to disrupt whatever the rest of the system is doing, including time-sensitive game logic or network traffic. Firmware vendors tune SMI handlers to be as brief as possible for exactly this reason. That same constraint applies to anyone relying on SMIs for anything beyond their intended firmware purpose &mdash; and it's also the basis of one detection approach covered in <a href="timing-cache-side-channels.html">timing and cache side-channels</a>, since unusually frequent or lengthy SMIs are themselves a measurable anomaly.</p>
+    <p>Every SMI has a cost: the CPU pauses, and that pause has to be short enough not to disrupt whatever the rest of the system is doing, including time-sensitive game logic or network traffic. Firmware vendors tune SMI handlers to be as brief as possible for exactly this reason. That same constraint applies to anyone relying on SMIs for anything beyond their intended firmware purpose &mdash; and it's also the basis of one detection approach covered in <a href="/blog/timing-cache-side-channels">timing and cache side-channels</a>, since unusually frequent or lengthy SMIs are themselves a measurable anomaly.</p>
 
     <h3>Related reading</h3>
     <div class="related">
-      <a href="what-is-smm.html"><span class="cat">Architecture</span><h4>What Is System Management Mode?</h4></a>
-      <a href="privilege-rings-explained.html"><span class="cat">Architecture</span><h4>The x86 Privilege Ring Model</h4></a>
-      <a href="timing-cache-side-channels.html"><span class="cat">Detection</span><h4>Timing &amp; Cache Side-Channels</h4></a>
+      <a href="/blog/what-is-smm"><span class="cat">Architecture</span><h4>What Is System Management Mode?</h4></a>
+      <a href="/blog/privilege-rings-explained"><span class="cat">Architecture</span><h4>The x86 Privilege Ring Model</h4></a>
+      <a href="/blog/timing-cache-side-channels"><span class="cat">Detection</span><h4>Timing &amp; Cache Side-Channels</h4></a>
     </div>
 
   </div>
@@ -93,11 +93,11 @@
 <footer class="site">
   <div class="shell">
     <div class="footer-row">
-      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
       <div class="foot-links">
-        <a href="index.html">Full Archive</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="what-is-smm.html">Start Here</a>
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
       </div>
     </div>
     <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>

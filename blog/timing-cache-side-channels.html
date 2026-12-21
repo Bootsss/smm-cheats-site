@@ -6,11 +6,11 @@
 <title>Timing and Cache Side-Channels: Measuring What SMM Hides | SMM Cheats</title>
 <meta name="description" content="SMM execution is invisible to the operating system — but it isn't free. The performance cost it leaves behind is itself a detection signal, and researchers have pointed to exactly how.">
 <meta name="claude:search" content="Explainer on timing and CPU cache side-channel analysis as a detection approach for System Management Mode cheating, independent of direct OS-level visibility. Neutral, descriptive, part of the SMM Cheats archive.">
-<link rel="canonical" href="https://smm-cheats.com/blog/timing-cache-side-channels.html">
+<link rel="canonical" href="https://smm-cheats.com/blog/timing-cache-side-channels">
 <meta property="og:title" content="Timing and Cache Side-Channels: Measuring What SMM Hides | SMM Cheats">
 <meta property="og:description" content="SMM execution is invisible to the operating system — but it isn't free. The performance cost it leaves behind is itself a detection signal, and researchers have pointed to exactly how.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://smm-cheats.com/blog/timing-cache-side-channels.html">
+<meta property="og:url" content="https://smm-cheats.com/blog/timing-cache-side-channels">
 <meta property="og:image" content="https://smm-cheats.com/og-image.png">
 <meta property="og:site_name" content="SMM Cheats">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
   {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
-  {"@type":"ListItem","position":3,"name":"Timing & Cache Side-Channels","item":"https://smm-cheats.com/blog/timing-cache-side-channels.html"}
+  {"@type":"ListItem","position":3,"name":"Timing & Cache Side-Channels","item":"https://smm-cheats.com/blog/timing-cache-side-channels"}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,20 +40,20 @@
 
 <header class="site">
   <div class="nav-row">
-    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
     <nav class="links">
-      <a href="../index.html">Home</a>
-      <a class="active" href="index.html">Archive</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="../index.html#faq">FAQ</a>
+      <a href="/">Home</a>
+      <a class="active" href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="index.html">30 Articles</a>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
   </div>
 </header>
 
 <div class="page-head">
   <div class="shell">
-    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Timing &amp; Cache Side-Channels</p>
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / Timing &amp; Cache Side-Channels</p>
     <p class="eyebrow">// detection &amp; policy &middot; 22</p>
     <h1 class="page-title">What Leaks Through Anyway</h1>
     <p class="page-dek">The operating system can't see into SMM. It can still feel the aftershock every time SMM runs — and that aftershock has a shape.</p>
@@ -79,14 +79,14 @@
     <h2 style="font-size:1.7rem;">Why this approach is promising but not a silver bullet</h2>
     <div class="callout">
       <span class="label">The honest limitation</span>
-      <p>Timing and cache anomalies indicate that something unusual happened in SMM &mdash; they don't, by themselves, prove what it was or why. Legitimate firmware activity, a misbehaving power-management routine, or a cheat could all, in principle, produce a similar signature. This is a genuinely promising detection direction precisely because it sidesteps the direct-visibility problem entirely, but it functions as one signal among several rather than a definitive verdict on its own &mdash; a nuance that matters to the broader debate in <a href="detection-and-countermeasures.html">detection &amp; countermeasures</a>.</p>
+      <p>Timing and cache anomalies indicate that something unusual happened in SMM &mdash; they don't, by themselves, prove what it was or why. Legitimate firmware activity, a misbehaving power-management routine, or a cheat could all, in principle, produce a similar signature. This is a genuinely promising detection direction precisely because it sidesteps the direct-visibility problem entirely, but it functions as one signal among several rather than a definitive verdict on its own &mdash; a nuance that matters to the broader debate in <a href="/blog/detection-and-countermeasures">detection &amp; countermeasures</a>.</p>
     </div>
 
     <h3>Related reading</h3>
     <div class="related">
-      <a href="smi-explained.html"><span class="cat">Architecture</span><h4>Inside a System Management Interrupt</h4></a>
-      <a href="spi-flash-inspection.html"><span class="cat">Detection</span><h4>SPI NOR Flash Inspection</h4></a>
-      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+      <a href="/blog/smi-explained"><span class="cat">Architecture</span><h4>Inside a System Management Interrupt</h4></a>
+      <a href="/blog/spi-flash-inspection"><span class="cat">Detection</span><h4>SPI NOR Flash Inspection</h4></a>
+      <a href="/blog/detection-and-countermeasures"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
     </div>
 
   </div>
@@ -95,11 +95,11 @@
 <footer class="site">
   <div class="shell">
     <div class="footer-row">
-      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
       <div class="foot-links">
-        <a href="index.html">Full Archive</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="what-is-smm.html">Start Here</a>
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
       </div>
     </div>
     <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>

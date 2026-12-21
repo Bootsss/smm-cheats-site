@@ -6,11 +6,11 @@
 <title>Page-Table Walking, Explained Without the Jargon | SMM Cheats</title>
 <meta name="description" content="How a program finds a specific piece of data in physical memory when all it has is a virtual address — and why code running in SMM has to solve this problem itself.">
 <meta name="claude:search" content="Plain-language explainer on virtual-to-physical memory translation and page-table walking (including PML4 structures), and why SMM code has to perform this translation manually. Neutral, descriptive, part of the SMM Cheats archive.">
-<link rel="canonical" href="https://smm-cheats.com/blog/page-table-walking.html">
+<link rel="canonical" href="https://smm-cheats.com/blog/page-table-walking">
 <meta property="og:title" content="Page-Table Walking, Explained Without the Jargon | SMM Cheats">
 <meta property="og:description" content="How a program finds a specific piece of data in physical memory when all it has is a virtual address — and why code running in SMM has to solve this problem itself.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://smm-cheats.com/blog/page-table-walking.html">
+<meta property="og:url" content="https://smm-cheats.com/blog/page-table-walking">
 <meta property="og:image" content="https://smm-cheats.com/og-image.png">
 <meta property="og:site_name" content="SMM Cheats">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
   {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
-  {"@type":"ListItem","position":3,"name":"Page-Table Walking","item":"https://smm-cheats.com/blog/page-table-walking.html"}
+  {"@type":"ListItem","position":3,"name":"Page-Table Walking","item":"https://smm-cheats.com/blog/page-table-walking"}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,20 +40,20 @@
 
 <header class="site">
   <div class="nav-row">
-    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
     <nav class="links">
-      <a href="../index.html">Home</a>
-      <a class="active" href="index.html">Archive</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="../index.html#faq">FAQ</a>
+      <a href="/">Home</a>
+      <a class="active" href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="index.html">30 Articles</a>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
   </div>
 </header>
 
 <div class="page-head">
   <div class="shell">
-    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Page-Table Walking</p>
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / Page-Table Walking</p>
     <p class="eyebrow">// mechanics &middot; 07</p>
     <h1 class="page-title">Page-Table Walking</h1>
     <p class="page-dek">Every program thinks it has its own private memory space. It doesn't — and the structure that maintains the illusion is also the structure SMM code has to navigate by hand.</p>
@@ -77,18 +77,18 @@
     </div>
 
     <h2 style="font-size:1.7rem;">Why SMM code can't skip this step</h2>
-    <p>Code running in SMM operates in its own separate context, with no built-in awareness of any other program's virtual memory layout. If it needs to read or influence data belonging to a specific process &mdash; a game, for instance &mdash; it has to perform that same page-table walk itself: locate the right PML4 structure for that process, follow the same chain of tables the hardware normally handles automatically, and arrive at a physical address it can actually act on. Public proof-of-concept research, including the Plouton project described in <a href="research-ecosystem.html">the research ecosystem</a>, has specifically demonstrated this kind of manual translation performed from within SMM.</p>
+    <p>Code running in SMM operates in its own separate context, with no built-in awareness of any other program's virtual memory layout. If it needs to read or influence data belonging to a specific process &mdash; a game, for instance &mdash; it has to perform that same page-table walk itself: locate the right PML4 structure for that process, follow the same chain of tables the hardware normally handles automatically, and arrive at a physical address it can actually act on. Public proof-of-concept research, including the Plouton project described in <a href="/blog/research-ecosystem">the research ecosystem</a>, has specifically demonstrated this kind of manual translation performed from within SMM.</p>
 
     <div class="callout">
       <span class="label">Why this step is unavoidable</span>
-      <p>There's no shortcut here. Without resolving this translation correctly, code in SMM has no reliable way to know it's looking at the right process's data at all &mdash; it's the single mechanical step every other capability described in <a href="how-smm-cheats-work.html">how SMM cheats actually work</a> depends on.</p>
+      <p>There's no shortcut here. Without resolving this translation correctly, code in SMM has no reliable way to know it's looking at the right process's data at all &mdash; it's the single mechanical step every other capability described in <a href="/blog/how-smm-cheats-work">how SMM cheats actually work</a> depends on.</p>
     </div>
 
     <h3>Related reading</h3>
     <div class="related">
-      <a href="how-smm-cheats-work.html"><span class="cat">Mechanics</span><h4>How SMM Cheats Actually Work</h4></a>
-      <a href="why-smm-cant-just-read-memory.html"><span class="cat">Mechanics</span><h4>Why SMM Can't Just "Read" Memory</h4></a>
-      <a href="glossary.html"><span class="cat">Reference</span><h4>Glossary</h4></a>
+      <a href="/blog/how-smm-cheats-work"><span class="cat">Mechanics</span><h4>How SMM Cheats Actually Work</h4></a>
+      <a href="/blog/why-smm-cant-just-read-memory"><span class="cat">Mechanics</span><h4>Why SMM Can't Just "Read" Memory</h4></a>
+      <a href="/blog/glossary"><span class="cat">Reference</span><h4>Glossary</h4></a>
     </div>
 
   </div>
@@ -97,11 +97,11 @@
 <footer class="site">
   <div class="shell">
     <div class="footer-row">
-      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
       <div class="foot-links">
-        <a href="index.html">Full Archive</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="what-is-smm.html">Start Here</a>
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
       </div>
     </div>
     <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>

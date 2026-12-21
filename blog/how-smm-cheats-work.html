@@ -6,11 +6,11 @@
 <title>How SMM Cheats Actually Work: Placement, Triggers & Access | SMM Cheats</title>
 <meta name="description" content="A technical, conceptual breakdown of how System Management Mode game cheats are structured: firmware placement, SMI triggers, memory translation, and how input and audio paths get altered from below the OS.">
 <meta name="claude:search" content="Technical explainer on the mechanics of System Management Mode (SMM) game cheats at a conceptual level: firmware placement via UEFI modules, SMI interrupt triggers, page-table walking for memory access, and altering input/audio data paths. Descriptive, not a build tutorial. Part of the SMM Cheats site.">
-<link rel="canonical" href="https://smm-cheats.com/blog/how-smm-cheats-work.html">
+<link rel="canonical" href="https://smm-cheats.com/blog/how-smm-cheats-work">
 <meta property="og:title" content="How SMM Cheats Actually Work: Placement, Triggers & Access | SMM Cheats">
 <meta property="og:description" content="A technical, conceptual breakdown of how System Management Mode game cheats are structured: firmware placement, SMI triggers, memory translation, and how input and audio paths get altered from below the OS.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://smm-cheats.com/blog/how-smm-cheats-work.html">
+<meta property="og:url" content="https://smm-cheats.com/blog/how-smm-cheats-work">
 <meta property="og:image" content="https://smm-cheats.com/og-image.png">
 <meta property="og:site_name" content="SMM Cheats">
 <meta name="twitter:card" content="summary_large_image">
@@ -37,7 +37,7 @@
   "itemListElement": [
     {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
     {"@type":"ListItem","position":2,"name":"Articles","item":"https://smm-cheats.com/blog/"},
-    {"@type":"ListItem","position":3,"name":"How SMM Cheats Actually Work","item":"https://smm-cheats.com/blog/how-smm-cheats-work.html"}
+    {"@type":"ListItem","position":3,"name":"How SMM Cheats Actually Work","item":"https://smm-cheats.com/blog/how-smm-cheats-work"}
   ]
 }
 </script>
@@ -50,20 +50,20 @@
 
 <header class="site">
   <div class="nav-row">
-    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL FIELD GUIDE</small></a>
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL FIELD GUIDE</small></a>
     <nav class="links">
-      <a href="../index.html">Home</a>
-      <a class="active" href="index.html">Archive</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="../index.html#faq">FAQ</a>
+      <a href="/">Home</a>
+      <a class="active" href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="index.html">30 Articles</a>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
   </div>
 </header>
 
 <div class="page-head">
   <div class="shell">
-    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Articles</a> / How SMM Cheats Actually Work</p>
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Articles</a> / How SMM Cheats Actually Work</p>
     <p class="eyebrow">// architecture &middot; 02</p>
     <h1 class="page-title">How SMM Cheats Actually Work</h1>
     <p class="page-dek">Four mechanical pieces have to come together: getting code into firmware, getting that code to run, reading the game's memory from an entirely different privilege layer, and doing something with what it finds.</p>
@@ -88,7 +88,7 @@
     </div>
 
     <h2 id="access" style="font-size:1.7rem;">Memory &amp; I/O access</h2>
-    <p>Once code is executing in SMM, it has a problem: it operates in its own address space, not the game's. To read or affect a game's data, it needs to translate between the physical memory it can see and the virtual memory addresses the game and operating system actually use. Public proof-of-concept work &mdash; the open-source Plouton framework being the most cited example, discussed further in <a href="research-ecosystem.html">the research ecosystem</a> &mdash; has demonstrated this by walking the operating system's own page tables (structures like the PML4 used in x86-64 virtual memory translation) from within SMM to resolve that mapping.</p>
+    <p>Once code is executing in SMM, it has a problem: it operates in its own address space, not the game's. To read or affect a game's data, it needs to translate between the physical memory it can see and the virtual memory addresses the game and operating system actually use. Public proof-of-concept work &mdash; the open-source Plouton framework being the most cited example, discussed further in <a href="/blog/research-ecosystem">the research ecosystem</a> &mdash; has demonstrated this by walking the operating system's own page tables (structures like the PML4 used in x86-64 virtual memory translation) from within SMM to resolve that mapping.</p>
     <p>With that translation in hand, two broad categories of effect have been publicly demonstrated conceptually:</p>
     <ul class="plain">
       <li><strong>Input path manipulation</strong> &mdash; intercepting or adjusting mouse movement data as it flows toward the game, which is the SMM-level route to the same aim-correction effect a conventional aimbot achieves through other means.</li>
@@ -96,13 +96,13 @@
     </ul>
 
     <h2 style="font-size:1.7rem;">Why this combination is what makes the category distinct</h2>
-    <p>None of these four pieces is remarkable alone. Firmware customization, interrupt handling, page-table structures, and I/O interception are all well-understood, decades-old computing concepts. What defines this category is combining them specifically to operate a cheat from a privilege layer the operating system has no window into at all &mdash; which is also exactly why it's architecturally difficult to address with tools that only look inside the OS. That difficulty, and its real limits, are covered next in <a href="risks-and-limits.html">risks &amp; limits</a>.</p>
+    <p>None of these four pieces is remarkable alone. Firmware customization, interrupt handling, page-table structures, and I/O interception are all well-understood, decades-old computing concepts. What defines this category is combining them specifically to operate a cheat from a privilege layer the operating system has no window into at all &mdash; which is also exactly why it's architecturally difficult to address with tools that only look inside the OS. That difficulty, and its real limits, are covered next in <a href="/blog/risks-and-limits">risks &amp; limits</a>.</p>
 
     <h3>Related reading</h3>
     <div class="related">
-      <a href="what-is-smm.html"><span class="cat">Architecture</span><h4>What Is System Management Mode?</h4></a>
-      <a href="research-ecosystem.html"><span class="cat">The Research</span><h4>The Public Research Ecosystem</h4></a>
-      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+      <a href="/blog/what-is-smm"><span class="cat">Architecture</span><h4>What Is System Management Mode?</h4></a>
+      <a href="/blog/research-ecosystem"><span class="cat">The Research</span><h4>The Public Research Ecosystem</h4></a>
+      <a href="/blog/detection-and-countermeasures"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
     </div>
 
   </div>
@@ -111,11 +111,11 @@
 <footer class="site">
   <div class="shell">
     <div class="footer-row">
-      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
       <div class="foot-links">
-        <a href="index.html">Full Archive</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="what-is-smm.html">Start Here</a>
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
       </div>
     </div>
     <p>A technical, side-neutral resource documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>

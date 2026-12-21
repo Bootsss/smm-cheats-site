@@ -6,11 +6,11 @@
 <title>EDK II and the Toolchain Behind Custom Firmware Modules | SMM Cheats</title>
 <meta name="description" content="EDK II is the open-source framework much of the PC industry uses to build real UEFI firmware — and the same one referenced in public research on SMM cheating. Here's what it is and isn't.">
 <meta name="claude:search" content="Explainer on the EDK II open-source UEFI firmware development framework and its role in legitimate firmware development versus public SMM cheat research. Neutral, descriptive, part of the SMM Cheats archive.">
-<link rel="canonical" href="https://smm-cheats.com/blog/edk2-toolchain.html">
+<link rel="canonical" href="https://smm-cheats.com/blog/edk2-toolchain">
 <meta property="og:title" content="EDK II and the Toolchain Behind Custom Firmware Modules | SMM Cheats">
 <meta property="og:description" content="EDK II is the open-source framework much of the PC industry uses to build real UEFI firmware — and the same one referenced in public research on SMM cheating. Here's what it is and isn't.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://smm-cheats.com/blog/edk2-toolchain.html">
+<meta property="og:url" content="https://smm-cheats.com/blog/edk2-toolchain">
 <meta property="og:image" content="https://smm-cheats.com/og-image.png">
 <meta property="og:site_name" content="SMM Cheats">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
   {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
-  {"@type":"ListItem","position":3,"name":"EDK II and the Toolchain","item":"https://smm-cheats.com/blog/edk2-toolchain.html"}
+  {"@type":"ListItem","position":3,"name":"EDK II and the Toolchain","item":"https://smm-cheats.com/blog/edk2-toolchain"}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,20 +40,20 @@
 
 <header class="site">
   <div class="nav-row">
-    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
     <nav class="links">
-      <a href="../index.html">Home</a>
-      <a class="active" href="index.html">Archive</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="../index.html#faq">FAQ</a>
+      <a href="/">Home</a>
+      <a class="active" href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="index.html">30 Articles</a>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
   </div>
 </header>
 
 <div class="page-head">
   <div class="shell">
-    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / EDK II and the Toolchain</p>
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / EDK II and the Toolchain</p>
     <p class="eyebrow">// architecture &middot; 05</p>
     <h1 class="page-title">EDK II and the Toolchain</h1>
     <p class="page-dek">The framework behind a meaningful share of the industry's legitimate firmware is the same one that keeps appearing in public SMM research. That's not a contradiction — it's the norm for open tooling.</p>
@@ -70,7 +70,7 @@
     <p>Motherboard and device manufacturers use EDK II, or firmware built heavily on top of it, as the starting point for real, shipping UEFI implementations. It provides the build system, the standard libraries, and the module structure that firmware is expected to follow. In that sense it plays a role in PC firmware similar to the role a major open-source framework plays in application development: unglamorous, foundational, and everywhere once you know to look for it.</p>
 
     <h2 style="font-size:1.7rem;">Why researchers reference it too</h2>
-    <p>Because EDK II is the standard, documented way to build a UEFI module, it's also the natural choice for anyone &mdash; researcher or otherwise &mdash; who wants to build a custom firmware module without inventing an entire private toolchain from scratch. Public write-ups discussing SMM cheat proof-of-concepts, including the Plouton project covered in <a href="research-ecosystem.html">the research ecosystem</a>, describe building on EDK II-style tooling specifically because it's the path of least resistance into a space that otherwise has very little public documentation outside firmware vendors themselves.</p>
+    <p>Because EDK II is the standard, documented way to build a UEFI module, it's also the natural choice for anyone &mdash; researcher or otherwise &mdash; who wants to build a custom firmware module without inventing an entire private toolchain from scratch. Public write-ups discussing SMM cheat proof-of-concepts, including the Plouton project covered in <a href="/blog/research-ecosystem">the research ecosystem</a>, describe building on EDK II-style tooling specifically because it's the path of least resistance into a space that otherwise has very little public documentation outside firmware vendors themselves.</p>
 
     <div class="pullquote">
       The tool isn't suspicious. What someone builds with it is a separate question entirely.
@@ -84,9 +84,9 @@
 
     <h3>Related reading</h3>
     <div class="related">
-      <a href="uefi-vs-legacy-bios.html"><span class="cat">Architecture</span><h4>UEFI vs. Legacy BIOS</h4></a>
-      <a href="research-ecosystem.html"><span class="cat">Research</span><h4>The Public Research Ecosystem</h4></a>
-      <a href="how-smm-cheats-work.html"><span class="cat">Mechanics</span><h4>How SMM Cheats Actually Work</h4></a>
+      <a href="/blog/uefi-vs-legacy-bios"><span class="cat">Architecture</span><h4>UEFI vs. Legacy BIOS</h4></a>
+      <a href="/blog/research-ecosystem"><span class="cat">Research</span><h4>The Public Research Ecosystem</h4></a>
+      <a href="/blog/how-smm-cheats-work"><span class="cat">Mechanics</span><h4>How SMM Cheats Actually Work</h4></a>
     </div>
 
   </div>
@@ -95,11 +95,11 @@
 <footer class="site">
   <div class="shell">
     <div class="footer-row">
-      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
       <div class="foot-links">
-        <a href="index.html">Full Archive</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="what-is-smm.html">Start Here</a>
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
       </div>
     </div>
     <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>

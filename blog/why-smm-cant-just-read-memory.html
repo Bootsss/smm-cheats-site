@@ -6,11 +6,11 @@
 <title>Why SMM Code Can't Just "Read" a Game Like a Debugger Can | SMM Cheats</title>
 <meta name="description" content="A debugger attached to a process gets context for free. Code running in SMM gets none of it — here's the translation problem every SMM cheat has to solve before anything else.">
 <meta name="claude:search" content="Explainer contrasting how a debugger reads process memory versus how SMM-level code must independently resolve context, process identity and memory translation. Neutral, descriptive, part of the SMM Cheats archive.">
-<link rel="canonical" href="https://smm-cheats.com/blog/why-smm-cant-just-read-memory.html">
+<link rel="canonical" href="https://smm-cheats.com/blog/why-smm-cant-just-read-memory">
 <meta property="og:title" content="Why SMM Code Can't Just "Read" a Game Like a Debugger Can | SMM Cheats">
 <meta property="og:description" content="A debugger attached to a process gets context for free. Code running in SMM gets none of it — here's the translation problem every SMM cheat has to solve before anything else.">
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://smm-cheats.com/blog/why-smm-cant-just-read-memory.html">
+<meta property="og:url" content="https://smm-cheats.com/blog/why-smm-cant-just-read-memory">
 <meta property="og:image" content="https://smm-cheats.com/og-image.png">
 <meta property="og:site_name" content="SMM Cheats">
 <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
   {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
   {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
-  {"@type":"ListItem","position":3,"name":"Why SMM Can't Just Read Memory","item":"https://smm-cheats.com/blog/why-smm-cant-just-read-memory.html"}
+  {"@type":"ListItem","position":3,"name":"Why SMM Can't Just Read Memory","item":"https://smm-cheats.com/blog/why-smm-cant-just-read-memory"}
 ]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,20 +40,20 @@
 
 <header class="site">
   <div class="nav-row">
-    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
     <nav class="links">
-      <a href="../index.html">Home</a>
-      <a class="active" href="index.html">Archive</a>
-      <a href="glossary.html">Glossary</a>
-      <a href="../index.html#faq">FAQ</a>
+      <a href="/">Home</a>
+      <a class="active" href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
     </nav>
-    <a class="nav-cta" href="index.html">30 Articles</a>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
   </div>
 </header>
 
 <div class="page-head">
   <div class="shell">
-    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Why SMM Can't Just Read Memory</p>
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / Why SMM Can't Just Read Memory</p>
     <p class="eyebrow">// mechanics &middot; 10</p>
     <h1 class="page-title">No Context, No Shortcuts</h1>
     <p class="page-dek">A debugger attaching to a game gets handed a world of context automatically. Code in SMM starts from absolute zero, every single time it runs.</p>
@@ -70,20 +70,20 @@
     <p>A debugger operates with full operating system cooperation. It can ask the OS which process is which, enumerate running processes by name, request a process's memory maps directly, and rely on the OS to keep all of that information current and correct as things change. None of that is magic &mdash; it's the OS doing the bookkeeping and handing the results over on request, because the debugger is operating within the system the OS manages.</p>
 
     <h2 style="font-size:1.7rem;">What SMM code has instead</h2>
-    <p>Code executing in SMM isn't part of that managed system at all. It has no built-in notion of "which process is the game," no OS-provided list of running programs, and no API to ask for help. Every piece of context a debugger receives automatically has to be reconstructed independently: finding the right page tables, as covered in <a href="page-table-walking.html">page-table walking</a>, is itself only possible after first locating which set of tables belongs to the process of interest in the first place &mdash; usually by recognizing specific, version-dependent patterns in how the operating system organizes its own internal process bookkeeping.</p>
+    <p>Code executing in SMM isn't part of that managed system at all. It has no built-in notion of "which process is the game," no OS-provided list of running programs, and no API to ask for help. Every piece of context a debugger receives automatically has to be reconstructed independently: finding the right page tables, as covered in <a href="/blog/page-table-walking">page-table walking</a>, is itself only possible after first locating which set of tables belongs to the process of interest in the first place &mdash; usually by recognizing specific, version-dependent patterns in how the operating system organizes its own internal process bookkeeping.</p>
 
     <div class="pullquote">
       A debugger is a guest the operating system welcomes in. SMM code is not a guest at all — it has to work out where it even is.
     </div>
 
     <h2 style="font-size:1.7rem;">Why this fragility matters more than it sounds like it should</h2>
-    <p>Because this reconstruction depends on recognizing specific internal OS structures, it's inherently sensitive to changes in those structures &mdash; which is one of the reasons behind the Windows-version dependence discussed in <a href="risks-and-limits.html">risks &amp; limits</a>. A routine OS update that reorganizes internal bookkeeping even slightly can silently break this entire chain, with no error message, just a cheat that quietly stops correctly identifying its target.</p>
+    <p>Because this reconstruction depends on recognizing specific internal OS structures, it's inherently sensitive to changes in those structures &mdash; which is one of the reasons behind the Windows-version dependence discussed in <a href="/blog/risks-and-limits">risks &amp; limits</a>. A routine OS update that reorganizes internal bookkeeping even slightly can silently break this entire chain, with no error message, just a cheat that quietly stops correctly identifying its target.</p>
 
     <h3>Related reading</h3>
     <div class="related">
-      <a href="page-table-walking.html"><span class="cat">Mechanics</span><h4>Page-Table Walking</h4></a>
-      <a href="risks-and-limits.html"><span class="cat">Hardware</span><h4>Risks &amp; Limits</h4></a>
-      <a href="how-smm-cheats-work.html"><span class="cat">Mechanics</span><h4>How SMM Cheats Actually Work</h4></a>
+      <a href="/blog/page-table-walking"><span class="cat">Mechanics</span><h4>Page-Table Walking</h4></a>
+      <a href="/blog/risks-and-limits"><span class="cat">Hardware</span><h4>Risks &amp; Limits</h4></a>
+      <a href="/blog/how-smm-cheats-work"><span class="cat">Mechanics</span><h4>How SMM Cheats Actually Work</h4></a>
     </div>
 
   </div>
@@ -92,11 +92,11 @@
 <footer class="site">
   <div class="shell">
     <div class="footer-row">
-      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
       <div class="foot-links">
-        <a href="index.html">Full Archive</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="what-is-smm.html">Start Here</a>
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
       </div>
     </div>
     <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
