@@ -1,0 +1,58 @@
+# SMM Cheats
+
+> A 30-article technical, side-neutral archive on System Management Mode (SMM / Ring -2) video game cheating: the firmware architecture it runs on, the public research behind it, its hardware limits, and the ongoing anti-cheat detection debate. The site documents the subject; it does not host, link to, or explain how to obtain any cheat software, firmware image, driver, or binary.
+
+This is a descriptive reference, not advocacy for or against cheating or any anti-cheat vendor. Start with [What Is System Management Mode?](https://smm-cheats.com/blog/what-is-smm.html) if you are new to the topic.
+
+## Architecture
+
+- [What Is System Management Mode?](https://smm-cheats.com/blog/what-is-smm.html): The CPU execution layer that runs beneath every OS and hypervisor, and why code there is invisible from above.
+- [The x86 Privilege Ring Model, From Ring 3 to Ring -2](https://smm-cheats.com/blog/privilege-rings-explained.html): A full map of every privilege layer in a modern computer, and where each one can and can't see.
+- [Inside a System Management Interrupt](https://smm-cheats.com/blog/smi-explained.html): What an SMI actually is, what can trigger one, and why the CPU treats it unlike any other interrupt.
+- [UEFI vs. Legacy BIOS: Why Modern Firmware Made This Possible](https://smm-cheats.com/blog/uefi-vs-legacy-bios.html): How the shift from BIOS to UEFI changed what firmware is capable of, for better and worse.
+- [EDK II and the Toolchain Behind Custom Firmware Modules](https://smm-cheats.com/blog/edk2-toolchain.html): The open-source framework the industry uses to build real UEFI firmware, and why it's the same one researchers reference.
+
+## Mechanics
+
+- [How SMM Cheats Actually Work](https://smm-cheats.com/blog/how-smm-cheats-work.html): Firmware placement, SMI triggers, page-table walking, and altering input and audio paths from below the OS.
+- [Page-Table Walking, Explained Without the Jargon](https://smm-cheats.com/blog/page-table-walking.html): How a program finds a specific piece of data in physical memory when all it has is a virtual address.
+- [Input Path Manipulation: The SMM Route to Aim Correction](https://smm-cheats.com/blog/input-path-manipulation.html): Why altering mouse data from below the OS produces the same effect as a conventional aimbot, through a different door.
+- [Audio Path Manipulation: Sound-Based Information Leaks](https://smm-cheats.com/blog/audio-path-manipulation.html): How altering audio data creates an ESP-like effect without ever touching visuals or aim.
+- [Why SMM Code Can't Just "Read" a Game Like a Debugger Can](https://smm-cheats.com/blog/why-smm-cant-just-read-memory.html): The translation problem every SMM cheat has to solve before it can do anything useful at all.
+
+## Research
+
+- [Plouton, Disobey & the Public Research Ecosystem](https://smm-cheats.com/blog/research-ecosystem.html): What's actually been presented in public about this category, and by whom.
+- [Before Gaming: A History of SMM Rootkits in Enterprise Security](https://smm-cheats.com/blog/history-of-smm-rootkits.html): SMM-based attacks existed in nation-state and enterprise security years before anyone applied them to games.
+- [LoJax: The First In-the-Wild UEFI Implant, and What It Proved](https://smm-cheats.com/blog/lojax-case-study.html): A 2018 discovery that showed firmware-level persistence wasn't theoretical anymore.
+- [How DMA Cheating Paved the Way for Firmware-Level Thinking](https://smm-cheats.com/blog/dma-cheating-precedent.html): Why hardware-based cheating via a separate device came first, and what it taught the scene about hiding from the OS.
+- [A Timeline of Public Firmware & SMM Security Disclosures](https://smm-cheats.com/blog/disclosure-timeline.html): Key public moments, in order, that built the body of knowledge this entire category rests on.
+
+## Hardware
+
+- [Risks & Limits](https://smm-cheats.com/blog/risks-and-limits.html): Hardware dependence, OS-version fragility, and the real risk of bricking a motherboard.
+- [Intel vs. AMD: Why SMI Behavior Isn't Portable](https://smm-cheats.com/blog/intel-vs-amd-smi.html): The chipset-level differences that mean a technique on one platform often doesn't transfer to the other.
+- [Dual BIOS and Flashback: The Safety Nets That Decide Recoverability](https://smm-cheats.com/blog/dual-bios-flashback.html): What actually determines whether a bad firmware flash is a five-minute fix or a dead motherboard.
+- [Why Laptops and Prebuilts Are a Different Problem Than DIY Desktops](https://smm-cheats.com/blog/laptops-vs-desktops.html): Locked-down firmware and vendor restrictions change this category's math entirely outside the enthusiast desktop world.
+- [BIOS Vendors Compared: AMI, Insyde and Phoenix](https://smm-cheats.com/blog/bios-vendors-compared.html): The three firms behind most PC firmware, and how their different approaches affect this entire category.
+
+## Detection
+
+- [Can Anti-Cheat Detect SMM Cheats?](https://smm-cheats.com/blog/detection-and-countermeasures.html): The public debate, both sides, stated plainly without declaring a winner.
+- [Timing and Cache Side-Channels: Measuring What SMM Hides](https://smm-cheats.com/blog/timing-cache-side-channels.html): How SMM's own performance cost becomes a detection signal, even without visibility into what it did.
+- [SPI NOR Flash Inspection: Checking Firmware Integrity From Outside](https://smm-cheats.com/blog/spi-flash-inspection.html): A detection approach that doesn't rely on the operating system's view of the world at all.
+- [Secure Boot, TPM 2.0, VBS and HVCI: What They Actually Protect](https://smm-cheats.com/blog/secure-boot-tpm-vbs-hvci.html): Four acronyms sellers love to claim compatibility with, and what each one genuinely does and doesn't cover.
+- [Why Anti-Cheat Vendors Rarely Disclose Detection Methods](https://smm-cheats.com/blog/why-vendors-stay-quiet.html): The deliberate silence around detection isn't incompetence — it's strategy, and it has a cost of its own.
+
+## Reference
+
+- [The Legal and Platform-Policy Landscape Around Firmware Modification](https://smm-cheats.com/blog/legal-and-policy-landscape.html): Where this sits relative to terms of service, warranty terms, and the law, in general terms.
+- [Why SMM Cheating Remains Niche Compared to Mainstream Cheating](https://smm-cheats.com/blog/why-this-stays-niche.html): The math on skill, risk and cost that keeps this category rare next to ordinary software cheats.
+- [Glossary](https://smm-cheats.com/blog/glossary.html): Every term used across this archive, defined plainly in one place.
+- [Frequently Asked Questions](https://smm-cheats.com/blog/faq.html): The most common questions about SMM cheating, answered directly and without hedging.
+- [How to Evaluate Claims About This Topic Critically](https://smm-cheats.com/blog/how-to-evaluate-claims.html): A short framework for reading marketing claims, forum rumors and research papers about this category without getting misled by any of them.
+
+## Optional
+
+- [Home](https://smm-cheats.com/): Site overview and entry points.
+- [Full Archive Index](https://smm-cheats.com/blog/index.html): All 30 articles with reading time.
