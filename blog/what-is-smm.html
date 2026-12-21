@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What Is System Management Mode (SMM)? | SMM Cheats</title>
+<meta name="description" content="System Management Mode is a CPU execution mode built into every x86 processor, running below the kernel and the hypervisor. Here's what it's actually for, and why code running there is invisible to the operating system.">
+<meta name="claude:search" content="Technical explainer article on System Management Mode (SMM), the Ring -2 CPU execution layer below the OS and hypervisor: its legitimate firmware purpose and why it's invisible to standard OS-level security tools. Neutral, descriptive, part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/what-is-smm.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "What Is System Management Mode (SMM)?",
+  "description": "What System Management Mode is, what it was built for, and why code executing there is invisible to the operating system and hypervisor above it.",
+  "about": ["System Management Mode", "Ring -2", "firmware security"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+    {"@type":"ListItem","position":2,"name":"Articles","item":"https://smm-cheats.com/blog/"},
+    {"@type":"ListItem","position":3,"name":"What Is System Management Mode?","item":"https://smm-cheats.com/blog/what-is-smm.html"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL FIELD GUIDE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Articles</a> / What Is System Management Mode?</p>
+    <p class="eyebrow">// architecture &middot; 01</p>
+    <h1 class="page-title">What Is System Management Mode?</h1>
+    <p class="page-dek">Before any cheat enters the picture, SMM is just a normal, necessary part of how x86 computers work. Understanding that is what makes the rest of this category make sense.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Architecture</span><span>~6 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">Every modern x86 processor has an execution mode called System Management Mode, commonly shorthanded to SMM. It isn't exotic or unusual &mdash; it's been part of the x86 architecture for decades, and it runs on essentially every Windows and Linux desktop in existence. It's also, informally, referred to as "Ring -2": lower in privilege, and lower in visibility, than the kernel itself.</p>
+
+    <h2 style="font-size:1.7rem;">Where it sits in the privilege stack</h2>
+    <p>Most people's mental model of a computer's privilege layers stops at two levels: user mode, where ordinary applications run, and kernel mode (Ring 0), where the operating system itself runs with full hardware access. Virtualization added a layer below that &mdash; Ring -1, the hypervisor, which can run and supervise one or more operating systems without any of them being aware they're being supervised.</p>
+    <p>SMM sits below even that. It's entered via a special CPU interrupt, handled entirely by firmware code, and while it's executing, the processor temporarily suspends everything else &mdash; the operating system, the hypervisor, all of it pause, unaware that anything happened, and resume afterward as if no time passed from their point of view.</p>
+
+    <div class="pullquote">
+      From the operating system's perspective, SMM doesn't exist. It only sees the world before and after, never during.
+    </div>
+
+    <h2 style="font-size:1.7rem;">What it was actually built for</h2>
+    <p>SMM isn't a security researcher's discovery or a backdoor &mdash; it's load-bearing infrastructure. Manufacturers use it for things that genuinely need to happen below the OS's awareness: power management routines, thermal throttling, legacy USB keyboard emulation before a USB driver has loaded, handling certain hardware errors, and other firmware-level housekeeping defined by the motherboard and chipset vendor. It's normal, it's everywhere, and the vast majority of what runs in SMM on any given machine has nothing to do with cheating or security research at all.</p>
+
+    <h2 style="font-size:1.7rem;">Why that makes it interesting for cheat development</h2>
+    <p>The property that makes SMM useful for its intended purpose &mdash; running completely outside the awareness of the OS and anything on top of it &mdash; is the exact same property that makes it attractive for evading software that depends on OS-level visibility. Traditional anti-cheat, even the kernel-level kind, inspects what's happening inside the operating system's world: processes, memory regions the OS manages, drivers it has loaded. Code executing in SMM happens in a separate world that the OS was never built to see into.</p>
+    <p>That's the foundational fact behind everything else in this category. It isn't that SMM cheats are unusually clever at hiding from Windows. It's that Windows was never given eyes on that layer to begin with.</p>
+
+    <div class="callout">
+      <span class="label">Why this isn't automatically "unbeatable"</span>
+      <p>Invisible to the operating system is not the same as invisible, period. SMM code still has to be placed into firmware somehow, still depends on the specific CPU and chipset's behavior, and still leaves effects that can sometimes be observed from outside the OS's view entirely &mdash; covered in <a href="detection-and-countermeasures.html">detection &amp; countermeasures</a>.</p>
+    </div>
+
+    <p>With the privilege layer established, the next question is mechanical: how does code actually get into SMM in the first place, and what can it do once it's there? That's the subject of <a href="how-smm-cheats-work.html">how SMM cheats actually work</a>.</p>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="how-smm-cheats-work.html"><span class="cat">Architecture</span><h4>How SMM Cheats Actually Work</h4></a>
+      <a href="risks-and-limits.html"><span class="cat">Limits</span><h4>Risks &amp; Limits</h4></a>
+      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral resource documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

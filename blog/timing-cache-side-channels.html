@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timing and Cache Side-Channels: Measuring What SMM Hides | SMM Cheats</title>
+<meta name="description" content="SMM execution is invisible to the operating system — but it isn't free. The performance cost it leaves behind is itself a detection signal, and researchers have pointed to exactly how.">
+<meta name="claude:search" content="Explainer on timing and CPU cache side-channel analysis as a detection approach for System Management Mode cheating, independent of direct OS-level visibility. Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/timing-cache-side-channels.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "Timing and Cache Side-Channels: Measuring What SMM Hides", "description": "How SMM's own performance cost becomes a detection signal, independent of direct OS-level visibility.", "about": ["timing side-channel", "cache anomaly detection", "SMI performance cost"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"Timing & Cache Side-Channels","item":"https://smm-cheats.com/blog/timing-cache-side-channels.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Timing &amp; Cache Side-Channels</p>
+    <p class="eyebrow">// detection &amp; policy &middot; 22</p>
+    <h1 class="page-title">What Leaks Through Anyway</h1>
+    <p class="page-dek">The operating system can't see into SMM. It can still feel the aftershock every time SMM runs — and that aftershock has a shape.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Detection &amp; Policy</span><span>~6 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">"Invisible to the OS" describes what happens during an SMI, not what's left over afterward. Entering and exiting SMM has real, physical costs on the CPU, and those costs are measurable from the outside without ever seeing what the SMM handler actually did.</p>
+
+    <h2 style="font-size:1.7rem;">The timing signal</h2>
+    <p>Every SMI forces the processor to save its complete state, jump into the SMM handler, run it, then restore everything and resume. That round trip takes measurable time &mdash; typically a consistent baseline for whatever a system's normal, legitimate SMI activity looks like. An SMI handler doing meaningfully more work than usual, or SMIs firing more often than a given platform's normal baseline, shows up as elevated and unusual latency, observable by software running entirely in normal user or kernel space, without any access to SMM itself.</p>
+
+    <h2 style="font-size:1.7rem;">The cache signal</h2>
+    <p>SMM execution also disturbs the CPU's cache: data the rest of the system had recently loaded into fast cache memory gets evicted to make room for whatever the SMM handler needed, and has to be reloaded afterward at a small performance cost. That disturbance pattern is well-studied in security research generally as a cache side-channel, and it offers the same kind of indirect, after-the-fact evidence that something ran, without directly observing the something itself.</p>
+
+    <div class="pullquote">
+      You don't need a window into the room to know someone was just in it. The furniture is still warm.
+    </div>
+
+    <h2 style="font-size:1.7rem;">Why this approach is promising but not a silver bullet</h2>
+    <div class="callout">
+      <span class="label">The honest limitation</span>
+      <p>Timing and cache anomalies indicate that something unusual happened in SMM &mdash; they don't, by themselves, prove what it was or why. Legitimate firmware activity, a misbehaving power-management routine, or a cheat could all, in principle, produce a similar signature. This is a genuinely promising detection direction precisely because it sidesteps the direct-visibility problem entirely, but it functions as one signal among several rather than a definitive verdict on its own &mdash; a nuance that matters to the broader debate in <a href="detection-and-countermeasures.html">detection &amp; countermeasures</a>.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="smi-explained.html"><span class="cat">Architecture</span><h4>Inside a System Management Interrupt</h4></a>
+      <a href="spi-flash-inspection.html"><span class="cat">Detection</span><h4>SPI NOR Flash Inspection</h4></a>
+      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

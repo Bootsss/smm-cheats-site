@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Timeline of Public Firmware & SMM Security Disclosures | SMM Cheats</title>
+<meta name="description" content="The key public moments, in order, that built the body of knowledge this entire category rests on — from early SMM rootkit research through to the 2025 Disobey talk.">
+<meta name="claude:search" content="Chronological overview of public security disclosures and research milestones relevant to System Management Mode (SMM) exploitation, from enterprise rootkit research through to recent gaming-focused proof-of-concepts. Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/disclosure-timeline.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "A Timeline of Public Firmware & SMM Security Disclosures", "description": "Key public moments, in order, that built the body of knowledge this category rests on.", "about": ["SMM disclosure timeline", "firmware security history"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"A Timeline of Disclosures","item":"https://smm-cheats.com/blog/disclosure-timeline.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / A Timeline of Disclosures</p>
+    <p class="eyebrow">// research &amp; history &middot; 15</p>
+    <h1 class="page-title">The Timeline</h1>
+    <p class="page-dek">Laid out in order, the public record behind this category looks less like a sudden gaming controversy and more like the slow, visible arc of a security research topic maturing.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Research &amp; History</span><span>~5 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">No single document tells this story end to end, but the pieces covered throughout this archive line up into a coherent sequence. This article is that sequence, stated plainly.</p>
+
+    <ul class="flow">
+      <li>
+        <h4>Early 2010s &mdash; SMM rootkits enter academic security research</h4>
+        <p>Independent and academic researchers begin publishing proof-of-concept work demonstrating SMM as a viable attack surface, aimed primarily at hardware and OS vendors, well before any gaming application was discussed. See <a href="history-of-smm-rootkits.html">a history of SMM rootkits</a>.</p>
+      </li>
+      <li>
+        <h4>2018 &mdash; LoJax confirms it's no longer theoretical</h4>
+        <p>Security researchers document the first UEFI implant found actively deployed outside a lab setting, demonstrating real-world firmware-level persistence. Full case study in <a href="lojax-case-study.html">LoJax</a>.</p>
+      </li>
+      <li>
+        <h4>Mid-to-late 2010s &mdash; DMA cheating matures as a gaming precedent</h4>
+        <p>Hardware-based memory access cheating establishes, within the gaming world specifically, the idea that routes existing outside the operating system's normal visibility can be used for competitive advantage. Covered in <a href="dma-cheating-precedent.html">the DMA precedent</a>.</p>
+      </li>
+      <li>
+        <h4>Industry response &mdash; platform security features mature in parallel</h4>
+        <p>Secure Boot, TPM-backed attestation, and related protections are developed and rolled out substantially in response to the firmware-persistence risks demonstrated by findings like LoJax, laying groundwork discussed in <a href="secure-boot-tpm-vbs-hvci.html">Secure Boot, TPM 2.0, VBS and HVCI</a>.</p>
+      </li>
+      <li>
+        <h4>2025 &mdash; Plouton is presented at Disobey</h4>
+        <p>A specific, named open-source proof-of-concept applying the established SMM technique directly to game cheating is presented publicly at a security conference, moving the gaming-specific application of this research from rumor into documented, examinable reality. Covered in <a href="research-ecosystem.html">the public research ecosystem</a>.</p>
+      </li>
+      <li>
+        <h4>Ongoing &mdash; the public detection debate</h4>
+        <p>Anti-cheat vendors and independent commentators publicly disagree, in forums like r/FACEITcom, about how effectively this category can currently be detected &mdash; a debate still actively unresolved. Covered in <a href="detection-and-countermeasures.html">detection &amp; countermeasures</a>.</p>
+      </li>
+    </ul>
+
+    <div class="callout">
+      <span class="label">What this sequence shows</span>
+      <p>Nothing here jumped straight from nothing to a working gaming exploit. Each step built directly on public work from the step before it &mdash; which is exactly how most applied security research actually progresses, gaming-related or not.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="history-of-smm-rootkits.html"><span class="cat">Research</span><h4>A History of SMM Rootkits</h4></a>
+      <a href="research-ecosystem.html"><span class="cat">Research</span><h4>The Public Research Ecosystem</h4></a>
+      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

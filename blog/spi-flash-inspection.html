@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPI NOR Flash Inspection: Checking Firmware Integrity From Outside | SMM Cheats</title>
+<meta name="description" content="A detection approach that skips the operating system's point of view entirely: reading the physical chip that stores a motherboard's firmware and comparing it to a known-good baseline.">
+<meta name="claude:search" content="Explainer on SPI NOR flash chip inspection as a firmware integrity verification technique, independent of operating-system-level visibility. Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/spi-flash-inspection.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "SPI NOR Flash Inspection: Checking Firmware Integrity From Outside", "description": "A firmware integrity detection approach that doesn't rely on the OS's view of the system at all.", "about": ["SPI NOR flash", "firmware integrity", "firmware verification"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"SPI NOR Flash Inspection","item":"https://smm-cheats.com/blog/spi-flash-inspection.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / SPI NOR Flash Inspection</p>
+    <p class="eyebrow">// detection &amp; policy &middot; 23</p>
+    <h1 class="page-title">Reading the Chip Directly</h1>
+    <p class="page-dek">If software can't be trusted to tell you the truth about its own firmware, one answer is to stop asking software and go read the chip instead.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Detection &amp; Policy</span><span>~5 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">Modern PC firmware is physically stored on a small flash memory chip, most commonly a type called SPI NOR flash, soldered onto the motherboard. Every detection method discussed elsewhere in this archive's detection section works by observing effects &mdash; timing, cache behavior, or OS-visible side effects. This one instead reads the actual firmware storage directly.</p>
+
+    <h2 style="font-size:1.7rem;">Why go to the chip itself</h2>
+    <p>Any detection approach that asks the running system "what firmware are you running?" has to trust an answer that passes through the very firmware being questioned, among other layers. Reading the SPI NOR flash chip with dedicated hardware tools sidesteps that trust problem: it captures the actual bytes stored on the chip, independent of whatever the running system reports about itself.</p>
+
+    <h2 style="font-size:1.7rem;">What that capture is compared against</h2>
+    <p>On its own, a raw firmware image isn't meaningful &mdash; it has to be compared against a known-good baseline for that exact motherboard model and firmware version to determine whether anything has been altered. This is conceptually identical to file-integrity verification in traditional security, just applied to firmware instead of an operating system's files, and it's part of the same broad defensive tradition that grew out of research following discoveries like the one covered in <a href="lojax-case-study.html">LoJax</a>.</p>
+
+    <div class="pullquote">
+      Every other detection method in this archive asks the system a question. This one simply stops asking.
+    </div>
+
+    <h2 style="font-size:1.7rem;">Why this isn't a casual, everyday check</h2>
+    <div class="callout">
+      <span class="label">The practical limitation</span>
+      <p>Direct flash inspection typically requires physical access and, often, specialized hardware to interface with the chip, which makes it impractical as a routine, automatic check every time someone launches a game. It's realistically a tool for targeted investigation or periodic auditing rather than continuous live anti-cheat &mdash; a gap that the side-channel approaches in <a href="timing-cache-side-channels.html">timing and cache side-channels</a> are better positioned to fill in real time.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="timing-cache-side-channels.html"><span class="cat">Detection</span><h4>Timing &amp; Cache Side-Channels</h4></a>
+      <a href="lojax-case-study.html"><span class="cat">Research</span><h4>LoJax Case Study</h4></a>
+      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

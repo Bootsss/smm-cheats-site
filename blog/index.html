@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Archive — 30 Articles on SMM Game Cheating | SMM Cheats</title>
+<meta name="description" content="All 30 articles on System Management Mode (SMM) game cheating, organized into six sections: architecture, mechanics, research & history, hardware & limits, detection & policy, and reference.">
+<meta name="claude:search" content="Master index page listing 30 articles about System Management Mode (SMM / Ring -2) game cheating, organized into six categories and shown as an editorial list of numbered rows with a sticky category rail, not a card grid. Dark, nerd/security-research styling with heavy whitespace. Part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="archive-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / Archive</p>
+    <p class="eyebrow">// the full archive</p>
+    <h1 class="page-title">Every Article</h1>
+    <p class="page-dek">Thirty focused pieces on System Management Mode game cheating, organized by category below. Each one covers a single, distinct angle &mdash; architecture, mechanics, research history, hardware limits, detection, or reference &mdash; rather than repeating the same overview six different ways.</p>
+    <p class="archive-count"><b>30</b> articles &middot; <b>6</b> categories &middot; updated continually</p>
+  </div>
+</div>
+
+<div class="shell">
+<div class="archive-layout">
+
+  <nav class="archive-rail" aria-label="Categories">
+    <a href="#architecture"><span class="n">01</span>Architecture</a>
+    <a href="#mechanics"><span class="n">02</span>Mechanics</a>
+    <a href="#research"><span class="n">03</span>Research &amp; History</a>
+    <a href="#hardware"><span class="n">04</span>Hardware &amp; Limits</a>
+    <a href="#detection"><span class="n">05</span>Detection &amp; Policy</a>
+    <a href="#reference"><span class="n">06</span>Reference</a>
+  </nav>
+
+  <div>
+
+    <section class="cat-section anchor-offset" id="architecture">
+      <div class="cat-head"><span class="cat-n">01</span><h2>Architecture</h2></div>
+      <p class="cat-dek">The CPU privilege model and firmware foundations that make this category possible in the first place.</p>
+      <div class="article-rows">
+        <a class="article-row" href="what-is-smm.html"><span class="ar-n">01</span><span><span class="ar-title">What Is System Management Mode?</span><span class="ar-dek">The CPU execution layer that runs beneath every OS and hypervisor, and why code there is invisible from above.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="privilege-rings-explained.html"><span class="ar-n">02</span><span><span class="ar-title">The x86 Privilege Ring Model, From Ring 3 to Ring -2</span><span class="ar-dek">A full map of every privilege layer in a modern computer, and where each one can and can't see.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="smi-explained.html"><span class="ar-n">03</span><span><span class="ar-title">Inside a System Management Interrupt</span><span class="ar-dek">What an SMI actually is, what can trigger one, and why the CPU treats it unlike any other interrupt.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="uefi-vs-legacy-bios.html"><span class="ar-n">04</span><span><span class="ar-title">UEFI vs. Legacy BIOS: Why Modern Firmware Made This Possible</span><span class="ar-dek">How the shift from BIOS to UEFI changed what firmware is capable of, for better and worse.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="edk2-toolchain.html"><span class="ar-n">05</span><span><span class="ar-title">EDK II and the Toolchain Behind Custom Firmware Modules</span><span class="ar-dek">The open-source framework the industry uses to build real UEFI firmware, and why it's the same one researchers reference.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    </section>
+
+    <section class="cat-section anchor-offset" id="mechanics">
+      <div class="cat-head"><span class="cat-n">02</span><h2>Mechanics</h2></div>
+      <p class="cat-dek">How the pieces actually combine into something that affects a running game, described conceptually.</p>
+      <div class="article-rows">
+        <a class="article-row" href="how-smm-cheats-work.html"><span class="ar-n">06</span><span><span class="ar-title">How SMM Cheats Actually Work</span><span class="ar-dek">Firmware placement, SMI triggers, page-table walking, and altering input and audio paths from below the OS.</span></span><span class="ar-tag">8 min</span></a>
+        <a class="article-row" href="page-table-walking.html"><span class="ar-n">07</span><span><span class="ar-title">Page-Table Walking, Explained Without the Jargon</span><span class="ar-dek">How a program finds a specific piece of data in physical memory when all it has is a virtual address.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="input-path-manipulation.html"><span class="ar-n">08</span><span><span class="ar-title">Input Path Manipulation: The SMM Route to Aim Correction</span><span class="ar-dek">Why altering mouse data from below the OS produces the same effect as a conventional aimbot, through a different door.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="audio-path-manipulation.html"><span class="ar-n">09</span><span><span class="ar-title">Audio Path Manipulation: Sound-Based Information Leaks</span><span class="ar-dek">How altering audio data creates an ESP-like effect without ever touching visuals or aim.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="why-smm-cant-just-read-memory.html"><span class="ar-n">10</span><span><span class="ar-title">Why SMM Code Can't Just "Read" a Game Like a Debugger Can</span><span class="ar-dek">The translation problem every SMM cheat has to solve before it can do anything useful at all.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    </section>
+
+    <section class="cat-section anchor-offset" id="research">
+      <div class="cat-head"><span class="cat-n">03</span><h2>Research &amp; History</h2></div>
+      <p class="cat-dek">Where this category actually came from, and what the public record shows about it.</p>
+      <div class="article-rows">
+        <a class="article-row" href="research-ecosystem.html"><span class="ar-n">11</span><span><span class="ar-title">Plouton, Disobey &amp; the Public Research Ecosystem</span><span class="ar-dek">What's actually been presented in public about this category, and by whom.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="history-of-smm-rootkits.html"><span class="ar-n">12</span><span><span class="ar-title">Before Gaming: A History of SMM Rootkits in Enterprise Security</span><span class="ar-dek">SMM-based attacks existed in nation-state and enterprise security years before anyone applied them to games.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="lojax-case-study.html"><span class="ar-n">13</span><span><span class="ar-title">LoJax: The First In-the-Wild UEFI Implant, and What It Proved</span><span class="ar-dek">A 2018 discovery that showed firmware-level persistence wasn't theoretical anymore.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="dma-cheating-precedent.html"><span class="ar-n">14</span><span><span class="ar-title">How DMA Cheating Paved the Way for Firmware-Level Thinking</span><span class="ar-dek">Why hardware-based cheating via a separate device came first, and what it taught the scene about hiding from the OS.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="disclosure-timeline.html"><span class="ar-n">15</span><span><span class="ar-title">A Timeline of Public Firmware &amp; SMM Security Disclosures</span><span class="ar-dek">Key public moments, in order, that built the body of knowledge this entire category rests on.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    </section>
+
+    <section class="cat-section anchor-offset" id="hardware">
+      <div class="cat-head"><span class="cat-n">04</span><h2>Hardware &amp; Limits</h2></div>
+      <p class="cat-dek">What actually constrains this category in practice, platform by platform.</p>
+      <div class="article-rows">
+        <a class="article-row" href="risks-and-limits.html"><span class="ar-n">16</span><span><span class="ar-title">Risks &amp; Limits</span><span class="ar-dek">Hardware dependence, OS-version fragility, and the real risk of bricking a motherboard.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="intel-vs-amd-smi.html"><span class="ar-n">17</span><span><span class="ar-title">Intel vs. AMD: Why SMI Behavior Isn't Portable</span><span class="ar-dek">The chipset-level differences that mean a technique on one platform often doesn't transfer to the other.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="dual-bios-flashback.html"><span class="ar-n">18</span><span><span class="ar-title">Dual BIOS and Flashback: The Safety Nets That Decide Recoverability</span><span class="ar-dek">What actually determines whether a bad firmware flash is a five-minute fix or a dead motherboard.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="laptops-vs-desktops.html"><span class="ar-n">19</span><span><span class="ar-title">Why Laptops and Prebuilts Are a Different Problem Than DIY Desktops</span><span class="ar-dek">Locked-down firmware and vendor restrictions change this category's math entirely outside the enthusiast desktop world.</span></span><span class="ar-tag">4 min</span></a>
+        <a class="article-row" href="bios-vendors-compared.html"><span class="ar-n">20</span><span><span class="ar-title">BIOS Vendors Compared: AMI, Insyde and Phoenix</span><span class="ar-dek">The three firms behind most PC firmware, and how their different approaches affect this entire category.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    </section>
+
+    <section class="cat-section anchor-offset" id="detection">
+      <div class="cat-head"><span class="cat-n">05</span><h2>Detection &amp; Policy</h2></div>
+      <p class="cat-dek">What's being done about it, what's being claimed about it, and the difference between the two.</p>
+      <div class="article-rows">
+        <a class="article-row" href="detection-and-countermeasures.html"><span class="ar-n">21</span><span><span class="ar-title">Can Anti-Cheat Detect SMM Cheats?</span><span class="ar-dek">The public debate, both sides, stated plainly without declaring a winner.</span></span><span class="ar-tag">7 min</span></a>
+        <a class="article-row" href="timing-cache-side-channels.html"><span class="ar-n">22</span><span><span class="ar-title">Timing and Cache Side-Channels: Measuring What SMM Hides</span><span class="ar-dek">How SMM's own performance cost becomes a detection signal, even without visibility into what it did.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="spi-flash-inspection.html"><span class="ar-n">23</span><span><span class="ar-title">SPI NOR Flash Inspection: Checking Firmware Integrity From Outside</span><span class="ar-dek">A detection approach that doesn't rely on the operating system's view of the world at all.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="secure-boot-tpm-vbs-hvci.html"><span class="ar-n">24</span><span><span class="ar-title">Secure Boot, TPM 2.0, VBS and HVCI: What They Actually Protect</span><span class="ar-dek">Four acronyms sellers love to claim compatibility with, and what each one genuinely does and doesn't cover.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="why-vendors-stay-quiet.html"><span class="ar-n">25</span><span><span class="ar-title">Why Anti-Cheat Vendors Rarely Disclose Detection Methods</span><span class="ar-dek">The deliberate silence around detection isn't incompetence &mdash; it's strategy, and it has a cost of its own.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    </section>
+
+    <section class="cat-section anchor-offset" id="reference">
+      <div class="cat-head"><span class="cat-n">06</span><h2>Reference</h2></div>
+      <p class="cat-dek">Context, terminology, and how to read everything above with a critical eye.</p>
+      <div class="article-rows">
+        <a class="article-row" href="legal-and-policy-landscape.html"><span class="ar-n">26</span><span><span class="ar-title">The Legal and Platform-Policy Landscape Around Firmware Modification</span><span class="ar-dek">Where this sits relative to terms of service, warranty terms, and the law, in general terms.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="why-this-stays-niche.html"><span class="ar-n">27</span><span><span class="ar-title">Why SMM Cheating Remains Niche Compared to Mainstream Cheating</span><span class="ar-dek">The math on skill, risk and cost that keeps this category rare next to ordinary software cheats.</span></span><span class="ar-tag">4 min</span></a>
+        <a class="article-row" href="glossary.html"><span class="ar-n">28</span><span><span class="ar-title">Glossary</span><span class="ar-dek">Every term used across this archive, defined plainly in one place.</span></span><span class="ar-tag">ref</span></a>
+        <a class="article-row" href="faq.html"><span class="ar-n">29</span><span><span class="ar-title">Frequently Asked Questions</span><span class="ar-dek">The most common questions about SMM cheating, answered directly and without hedging.</span></span><span class="ar-tag">ref</span></a>
+        <a class="article-row" href="how-to-evaluate-claims.html"><span class="ar-n">30</span><span><span class="ar-title">How to Evaluate Claims About This Topic Critically</span><span class="ar-dek">A short framework for reading marketing claims, forum rumors and research papers about this category without getting misled by any of them.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    </section>
+
+  </div>
+</div>
+</div>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

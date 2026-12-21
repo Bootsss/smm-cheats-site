@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Secure Boot, TPM 2.0, VBS and HVCI: What They Actually Protect | SMM Cheats</title>
+<meta name="description" content="Four platform security features that sellers love to claim compatibility with. Here's what each one genuinely does, and why claiming compatibility with them isn't the same as claiming to defeat them.">
+<meta name="claude:search" content="Explainer on Secure Boot, TPM 2.0, Virtualization-Based Security (VBS), and Hypervisor-Protected Code Integrity (HVCI), what each actually protects, and the limits of compatibility claims around them. Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/secure-boot-tpm-vbs-hvci.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "Secure Boot, TPM 2.0, VBS and HVCI: What They Actually Protect", "description": "What four commonly cited platform security features actually do, and the limits of compatibility claims made about them.", "about": ["Secure Boot", "TPM 2.0", "Virtualization-Based Security", "HVCI"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"Secure Boot, TPM, VBS & HVCI","item":"https://smm-cheats.com/blog/secure-boot-tpm-vbs-hvci.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Secure Boot, TPM, VBS &amp; HVCI</p>
+    <p class="eyebrow">// detection &amp; policy &middot; 24</p>
+    <h1 class="page-title">Four Acronyms, Four Jobs</h1>
+    <p class="page-dek">Sellers in this space routinely claim compatibility with these four features. Understanding what each one actually protects shows why that claim means less than it sounds like.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Detection &amp; Policy</span><span>~6 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">These four names appear constantly in marketing claims referenced in <a href="research-ecosystem.html">the research ecosystem</a>. Each one is a real, meaningful security feature. None of them was designed to defend against something operating at the SMM layer specifically, which is exactly why claiming "compatibility" with them is a much smaller claim than it sounds.</p>
+
+    <h2 style="font-size:1.7rem;">Secure Boot</h2>
+    <p>Verifies that each piece of software in the boot chain &mdash; firmware, bootloader, operating system &mdash; is cryptographically signed by a trusted authority before letting it run, blocking unsigned or tampered bootloaders and OS kernels specifically. It's a boot-chain integrity check, not a runtime monitor of what happens after the system is already up and running.</p>
+
+    <h2 style="font-size:1.7rem;">TPM 2.0</h2>
+    <p>A Trusted Platform Module is a dedicated security chip that can securely store cryptographic keys and measurements of the boot process, enabling features like full-disk encryption tied to platform integrity. It records and attests to what happened during boot; it doesn't actively police what SMM code does during normal runtime.</p>
+
+    <h2 style="font-size:1.7rem;">VBS (Virtualization-Based Security)</h2>
+    <p>Uses hardware virtualization to carve out an isolated memory region the normal operating system kernel itself can't access, used to protect sensitive security processes. It raises the bar for kernel-level attacks specifically &mdash; it's a Ring 0 and Ring -1 boundary feature, operating above the Ring -2 layer this entire archive is about.</p>
+
+    <h2 style="font-size:1.7rem;">HVCI (Hypervisor-Protected Code Integrity)</h2>
+    <p>Works alongside VBS to ensure only verified, signed code can run in kernel mode, closing off a large class of traditional kernel-driver-based cheats and malware. Like VBS, its protection boundary sits at the kernel level, not the firmware level below it.</p>
+
+    <div class="pullquote">
+      Each of these raises a real wall. None of them was built facing the direction SMM cheating approaches from.
+    </div>
+
+    <div class="callout">
+      <span class="label">Why "compatible with" isn't "defeats"</span>
+      <p>A setup that runs alongside Secure Boot, TPM 2.0, VBS, and HVCI without triggering any of them isn't necessarily beating those protections &mdash; it may simply be operating at a layer those specific features were never designed to monitor in the first place. That distinction matters enormously when evaluating any seller's compatibility claims, a theme developed further in <a href="how-to-evaluate-claims.html">how to evaluate claims about this topic</a>.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="research-ecosystem.html"><span class="cat">Research</span><h4>The Public Research Ecosystem</h4></a>
+      <a href="how-to-evaluate-claims.html"><span class="cat">Reference</span><h4>How to Evaluate Claims</h4></a>
+      <a href="privilege-rings-explained.html"><span class="cat">Architecture</span><h4>The x86 Privilege Ring Model</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

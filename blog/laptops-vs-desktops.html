@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Laptops and Prebuilts Are a Different Problem Than DIY Desktops | SMM Cheats</title>
+<meta name="description" content="Locked-down firmware and vendor restrictions change the entire calculus of firmware-level modification outside the enthusiast desktop world.">
+<meta name="claude:search" content="Explainer on why laptops and prebuilt/OEM desktop systems present a very different firmware modification surface than enthusiast-built desktops. Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/laptops-vs-desktops.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Laptops and Prebuilts Are a Different Problem Than DIY Desktops", "description": "How locked-down OEM firmware changes the calculus of firmware-level modification outside the enthusiast desktop world.", "about": ["OEM firmware lockdown", "laptop firmware", "prebuilt PC restrictions"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"Laptops vs. Desktops","item":"https://smm-cheats.com/blog/laptops-vs-desktops.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Laptops vs. Desktops</p>
+    <p class="eyebrow">// hardware &amp; limits &middot; 19</p>
+    <h1 class="page-title">Laptops vs. Desktops</h1>
+    <p class="page-dek">Most of the public discussion of this category quietly assumes an enthusiast desktop. That assumption breaks almost everywhere else.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Hardware &amp; Limits</span><span>~4 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">A meaningful share of competitive gaming happens on hardware that was never designed to be opened up, firmware-modified, or even easily re-flashed by its owner at all. That audience faces a substantially different situation than the DIY desktop builder the rest of this archive often implicitly describes.</p>
+
+    <h2 style="font-size:1.7rem;">Why OEM systems are harder targets</h2>
+    <p>Laptop and prebuilt desktop manufacturers frequently lock down firmware access more tightly than the enthusiast motherboard market does: fewer exposed settings, firmware signed and tied specifically to that model, and in some cases no practical, supported way to flash custom firmware without specialized tools or voiding the device's warranty and functionality outright. The same openness that lets an enthusiast board support custom EDK II-based modules, discussed in <a href="edk2-toolchain.html">EDK II and the toolchain</a>, is often precisely what OEM systems are designed to restrict.</p>
+
+    <div class="pullquote">
+      The enthusiast desktop market's openness isn't the norm. It's the exception this entire category quietly depends on.
+    </div>
+
+    <h2 style="font-size:1.7rem;">Why this matters for how the category is actually distributed</h2>
+    <p>If firmware-level modification is substantially harder, or practically unavailable, on laptops and most prebuilt systems, then this category's realistic population is smaller than "every PC gamer" &mdash; it's closer to "PC gamers running specific, sufficiently open desktop hardware," which is a meaningfully narrower group. That's a material input into how seriously any given claim about this category's prevalence should be taken.</p>
+
+    <h2 style="font-size:1.7rem;">The recovery risk compounds, not cancels out</h2>
+    <div class="callout">
+      <span class="label">Worse, not better, on locked-down hardware</span>
+      <p>It would be a mistake to assume locked-down firmware simply makes this category impossible and therefore irrelevant on those devices. Where modification is attempted anyway on hardware not designed to support it, the brick risk discussed in <a href="risks-and-limits.html">risks &amp; limits</a> and the recovery mechanisms discussed in <a href="dual-bios-flashback.html">dual BIOS and flashback</a> often apply even less favorably &mdash; many laptops and prebuilts simply don't offer those same recovery paths at all.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="dual-bios-flashback.html"><span class="cat">Hardware</span><h4>Dual BIOS and Flashback</h4></a>
+      <a href="bios-vendors-compared.html"><span class="cat">Hardware</span><h4>BIOS Vendors Compared</h4></a>
+      <a href="why-this-stays-niche.html"><span class="cat">Reference</span><h4>Why This Stays Niche</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

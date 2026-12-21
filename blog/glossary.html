@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Glossary: Every Term Used in This Archive | SMM Cheats</title>
+<meta name="description" content="Every technical term used across this archive, defined plainly in one place — from SMM and SMI through to PML4, HVCI, and SPI NOR flash.">
+<meta name="claude:search" content="Glossary page defining every technical term used across the SMM Cheats archive on System Management Mode game cheating, in plain language. Reference page, part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/glossary.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "DefinedTermSet", "name": "SMM Cheats Glossary", "description": "Definitions of technical terms used across the SMM Cheats archive." }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Archive</a>
+      <a class="active" href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Glossary</p>
+    <p class="eyebrow">// reference &middot; 28</p>
+    <h1 class="page-title">Glossary</h1>
+    <p class="page-dek">Every term used across this archive's 30 articles, defined in plain language, in one place.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Reference</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <h2 style="font-size:1.4rem;">Ring 3 / User Mode</h2>
+    <p>The least privileged CPU execution level. Ordinary applications, including most of a game's own code, run here.</p>
+
+    <h2 style="font-size:1.4rem;">Ring 0 / Kernel</h2>
+    <p>The operating system's core, with full access to memory and hardware. Drivers, including kernel-level anti-cheat, run here.</p>
+
+    <h2 style="font-size:1.4rem;">Ring -1 / Hypervisor</h2>
+    <p>A layer that can supervise an entire operating system, kernel included, without that OS being aware of the supervision.</p>
+
+    <h2 style="font-size:1.4rem;">Ring -2 / SMM (System Management Mode)</h2>
+    <p>A CPU execution mode handled entirely by firmware, below the kernel and hypervisor, that suspends the rest of the system while it runs. See <a href="what-is-smm.html">what is SMM</a>.</p>
+
+    <h2 style="font-size:1.4rem;">SMI (System Management Interrupt)</h2>
+    <p>The specific interrupt mechanism that transfers CPU execution into SMM. See <a href="smi-explained.html">inside an SMI</a>.</p>
+
+    <h2 style="font-size:1.4rem;">UEFI</h2>
+    <p>The modern, modular firmware standard that replaced legacy BIOS on most PCs. See <a href="uefi-vs-legacy-bios.html">UEFI vs. legacy BIOS</a>.</p>
+
+    <h2 style="font-size:1.4rem;">EDK II</h2>
+    <p>An open-source framework used to build real, standard UEFI firmware, and a common reference point in public firmware research. See <a href="edk2-toolchain.html">EDK II and the toolchain</a>.</p>
+
+    <h2 style="font-size:1.4rem;">Virtual vs. physical memory</h2>
+    <p>Virtual memory is the private, per-program address space an application sees; physical memory is where data actually lives on RAM. See <a href="page-table-walking.html">page-table walking</a>.</p>
+
+    <h2 style="font-size:1.4rem;">PML4</h2>
+    <p>The top-level structure in the page-table hierarchy used for virtual-to-physical memory translation on 64-bit x86 systems.</p>
+
+    <h2 style="font-size:1.4rem;">DMA cheating</h2>
+    <p>Hardware-based cheating that reads a game's memory via a separate device over a hardware bus, bypassing normal OS-managed memory access. See <a href="dma-cheating-precedent.html">the DMA precedent</a>.</p>
+
+    <h2 style="font-size:1.4rem;">SMM rootkit</h2>
+    <p>Malicious or unauthorized code persisting and operating in SMM, a concept studied in enterprise and nation-state security years before its gaming application. See <a href="history-of-smm-rootkits.html">a history of SMM rootkits</a>.</p>
+
+    <h2 style="font-size:1.4rem;">Plouton</h2>
+    <p>A publicly released, open-source proof-of-concept SMM cheat framework, presented at the Disobey security conference in 2025. See <a href="research-ecosystem.html">the public research ecosystem</a>.</p>
+
+    <h2 style="font-size:1.4rem;">Dual BIOS / Flashback</h2>
+    <p>Motherboard features that allow recovery from a corrupted or failed firmware flash. See <a href="dual-bios-flashback.html">dual BIOS and flashback</a>.</p>
+
+    <h2 style="font-size:1.4rem;">Secure Boot</h2>
+    <p>A boot-chain integrity feature that verifies firmware, bootloader and OS signatures before allowing them to run. See <a href="secure-boot-tpm-vbs-hvci.html">Secure Boot, TPM 2.0, VBS and HVCI</a>.</p>
+
+    <h2 style="font-size:1.4rem;">TPM 2.0</h2>
+    <p>A Trusted Platform Module chip that securely stores keys and boot-process measurements.</p>
+
+    <h2 style="font-size:1.4rem;">VBS (Virtualization-Based Security)</h2>
+    <p>A Windows feature using hardware virtualization to isolate sensitive processes from the kernel itself.</p>
+
+    <h2 style="font-size:1.4rem;">HVCI (Hypervisor-Protected Code Integrity)</h2>
+    <p>Works with VBS to ensure only verified, signed code can run in kernel mode.</p>
+
+    <h2 style="font-size:1.4rem;">SPI NOR flash</h2>
+    <p>The physical chip type that commonly stores a motherboard's firmware. See <a href="spi-flash-inspection.html">SPI NOR flash inspection</a>.</p>
+
+    <h2 style="font-size:1.4rem;">Timing / cache side-channel</h2>
+    <p>A detection approach measuring the performance cost SMM execution leaves behind, without directly observing SMM code itself. See <a href="timing-cache-side-channels.html">timing &amp; cache side-channels</a>.</p>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="index.html"><span class="cat">Archive</span><h4>Full Archive Index</h4></a>
+      <a href="faq.html"><span class="cat">Reference</span><h4>Frequently Asked Questions</h4></a>
+      <a href="what-is-smm.html"><span class="cat">Architecture</span><h4>What Is System Management Mode?</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

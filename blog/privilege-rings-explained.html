@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The x86 Privilege Ring Model, From Ring 3 to Ring -2 | SMM Cheats</title>
+<meta name="description" content="A full map of every privilege layer in a modern x86 computer, from ordinary applications at Ring 3 down to System Management Mode at Ring -2, and what each layer can and can't see.">
+<meta name="claude:search" content="Technical explainer on the x86 CPU privilege ring model from Ring 3 (user mode) through Ring 0 (kernel), Ring -1 (hypervisor) to Ring -2 (SMM). Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/privilege-rings-explained.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "The x86 Privilege Ring Model, From Ring 3 to Ring -2", "description": "A full map of every privilege layer in a modern x86 computer and what each one can and can't see.", "about": ["x86 privilege rings", "Ring -2", "computer architecture"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"The x86 Privilege Ring Model","item":"https://smm-cheats.com/blog/privilege-rings-explained.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / The x86 Privilege Ring Model</p>
+    <p class="eyebrow">// architecture &middot; 02</p>
+    <h1 class="page-title">Ring 3 to Ring -2</h1>
+    <p class="page-dek">"Privilege ring" sounds abstract until you see it laid out as what each layer can watch happen below it, and what it can't see happening above.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Architecture</span><span>~5 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">The term "ring" comes from a 1970s operating system design, Multics, that organized privilege as literal concentric rings, with the most trusted code at the center. x86 processors kept the idea in spirit, and modern computing has quietly grown two more rings below the ones most people have heard of.</p>
+
+    <div class="ring-diagram">
+      <div class="rd-row"><span>Ring 3</span><b>User Mode — apps, browsers, most of a game's code</b></div>
+      <div class="rd-row"><span>Ring 0</span><b>Kernel — the OS itself, drivers, kernel-level anti-cheat</b></div>
+      <div class="rd-row"><span>Ring -1</span><b>Hypervisor — supervises one or more operating systems</b></div>
+      <div class="rd-row hot"><span>Ring -2</span><b>SMM — firmware, invisible to everything above it</b></div>
+    </div>
+
+    <h2 style="font-size:1.7rem;">Ring 3: where almost everything runs</h2>
+    <p>Ordinary applications, including the vast majority of a game's own code, run in user mode. Code here can't directly touch hardware or other programs' memory; it has to ask the kernel to do things on its behalf. This restriction is what keeps one crashing app from taking the whole system down with it.</p>
+
+    <h2 style="font-size:1.7rem;">Ring 0: the kernel, and where most anti-cheat lives</h2>
+    <p>The operating system's core runs here, with full access to memory and hardware. Drivers run here too, which is exactly why the most invasive anti-cheat systems load as kernel drivers: Ring 0 is the lowest layer most software, offensive or defensive, is designed to operate at.</p>
+
+    <h2 style="font-size:1.7rem;">Ring -1: the hypervisor, a layer most players never think about</h2>
+    <p>Virtualization software needed a layer that could supervise an entire operating system, kernel included, without that OS knowing it was being watched. That's Ring -1. It matters here mainly because of what it implies: if a layer below the kernel can supervise it invisibly, the kernel's view of "what's really happening" was already incomplete before SMM ever enters the conversation.</p>
+
+    <h2 style="font-size:1.7rem;">Ring -2: SMM, and the dead end for everything above it</h2>
+    <p>SMM goes a step further than even the hypervisor. Entering it suspends the entire rest of the system, hypervisor included, and nothing above it is aware the suspension happened. It's the practical floor of this stack on ordinary consumer hardware &mdash; covered from here in full in <a href="what-is-smm.html">what is System Management Mode</a>.</p>
+
+    <div class="callout">
+      <span class="label">The pattern across all four layers</span>
+      <p>Each layer down the stack gains the ability to operate invisibly to everything above it. That's not a flaw introduced for cheating &mdash; it's the entire design principle of privilege separation, applied one level past where most people assume the stack stops.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="what-is-smm.html"><span class="cat">Architecture</span><h4>What Is System Management Mode?</h4></a>
+      <a href="smi-explained.html"><span class="cat">Architecture</span><h4>Inside a System Management Interrupt</h4></a>
+      <a href="glossary.html"><span class="cat">Reference</span><h4>Glossary</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

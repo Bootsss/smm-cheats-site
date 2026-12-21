@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plouton, Disobey & the Public SMM Research Ecosystem | SMM Cheats</title>
+<meta name="description" content="What's been publicly presented about SMM game cheating: the open-source Plouton proof-of-concept, the 2025 Disobey security conference talk, and the commercial claims circulating alongside it.">
+<meta name="claude:search" content="Article summarizing the public security research ecosystem around System Management Mode (SMM) game cheating, including the Plouton open-source proof-of-concept and a 2025 Disobey conference talk, described neutrally without linking to or hosting any tooling. Part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/research-ecosystem.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Plouton, Disobey & the Public SMM Research Ecosystem",
+  "description": "What's been publicly presented about SMM game cheating, including the Plouton proof-of-concept and a 2025 security conference talk, plus the commercial claims circulating alongside it.",
+  "about": ["Plouton", "Disobey conference", "SMM cheat research"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+    {"@type":"ListItem","position":2,"name":"Articles","item":"https://smm-cheats.com/blog/"},
+    {"@type":"ListItem","position":3,"name":"The Public Research Ecosystem","item":"https://smm-cheats.com/blog/research-ecosystem.html"}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL FIELD GUIDE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Articles</a> / The Public Research Ecosystem</p>
+    <p class="eyebrow">// the research &middot; 03</p>
+    <h1 class="page-title">The Public Research Ecosystem</h1>
+    <p class="page-dek">SMM cheating isn't an underground rumor with no paper trail. Parts of it have been presented openly at a security conference, published as a proof-of-concept, and argued about in public by the people building detection for it.</p>
+    <div class="meta-row"><span>Field Guide</span><span>The Research</span><span>~6 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">This article describes what has been publicly presented and discussed about SMM cheating research. It does not link to, host, or provide instructions for obtaining any of the tooling named here &mdash; it describes what exists in the public record the way a technical write-up or conference recap would.</p>
+
+    <h2 style="font-size:1.7rem;">Plouton: the open-source proof-of-concept</h2>
+    <p>The most frequently cited public example in this space is Plouton, an open-source framework released following a security conference talk. It's generally described as targeting Intel platforms running Windows, and as a demonstration of the mechanics covered in <a href="how-smm-cheats-work.html">how SMM cheats actually work</a>: using page-table walking to translate between physical and virtual memory from within SMM, then applying that access to alter input and audio data paths.</p>
+    <p>As a proof-of-concept released for research and educational purposes, its significance isn't that it's a polished commercial product &mdash; it's that it moved this category of cheating from theoretical discussion into a working, publicly examined implementation that security researchers, anti-cheat vendors, and the wider community could actually study.</p>
+
+    <h2 style="font-size:1.7rem;">The 2025 Disobey talk</h2>
+    <p>Plouton was presented publicly at Disobey, a security conference, in 2025. Public talks of this kind are a long-standing part of the security research tradition &mdash; presenting a novel attack or technique openly so that defenders, not just other attackers, have access to how it works. Technical write-ups expanding on the talk's content have circulated on the presenter's own blog, covering the implementation in more depth than the talk itself.</p>
+
+    <div class="pullquote">
+      Publishing the technique openly is what let anti-cheat teams and independent researchers start responding to it at all.
+    </div>
+
+    <h2 style="font-size:1.7rem;">Commercial and LAN-event claims</h2>
+    <p>Separately from the open research, security-focused discussion spaces have described paid, firmware-based setups being marketed as an alternative or complement to DMA (direct memory access) hardware cheating &mdash; sometimes specifically for LAN environments, where a physical DMA card is harder to conceal. Some of these have reportedly claimed compatibility with modern platform security features, including Secure Boot, TPM 2.0, Virtualization-Based Security (VBS), and Hypervisor-Protected Code Integrity (HVCI).</p>
+    <p>It's worth being precise about what that is: a claim reported in public security discussion, not a verified, independently audited fact. Marketing claims around any cheat product &mdash; SMM-based or otherwise &mdash; routinely overstate reliability and compatibility, and the practical, hardware-dependent limits covered in <a href="risks-and-limits.html">risks &amp; limits</a> apply regardless of what a seller states.</p>
+
+    <div class="callout">
+      <span class="label">Why documenting this matters</span>
+      <p>Treating this research as something to pretend doesn't exist doesn't make it go away &mdash; it was presented at a public conference and has been dissected in public technical writing already. Understanding what's actually been shown, rather than relying on secondhand rumor, is what lets the detection side in <a href="detection-and-countermeasures.html">detection &amp; countermeasures</a> respond to the real technique instead of a misunderstood version of it.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="how-smm-cheats-work.html"><span class="cat">Architecture</span><h4>How SMM Cheats Actually Work</h4></a>
+      <a href="risks-and-limits.html"><span class="cat">Limits</span><h4>Risks &amp; Limits</h4></a>
+      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral resource documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

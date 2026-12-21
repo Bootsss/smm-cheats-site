@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intel vs. AMD: Why SMI Behavior Isn't Portable | SMM Cheats</title>
+<meta name="description" content="Why a technique relying on SMI behavior demonstrated on one CPU platform often doesn't transfer cleanly to the other, and what that means for how widespread this category can realistically become.">
+<meta name="claude:search" content="Explainer on platform-specific differences between Intel and AMD chipsets in SMI (System Management Interrupt) handling, and why SMM-based techniques are not portable across them. Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/intel-vs-amd-smi.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "Intel vs. AMD: Why SMI Behavior Isn't Portable", "description": "Platform-specific differences in SMI handling between Intel and AMD, and why that limits portability of SMM-based techniques.", "about": ["Intel vs AMD", "SMI behavior", "platform dependence"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"Intel vs. AMD: SMI Behavior","item":"https://smm-cheats.com/blog/intel-vs-amd-smi.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Intel vs. AMD: SMI Behavior</p>
+    <p class="eyebrow">// hardware &amp; limits &middot; 17</p>
+    <h1 class="page-title">Intel vs. AMD</h1>
+    <p class="page-dek">A technique that reliably triggers SMM on one vendor's chipset can simply not work the same way on the other. This isn't a minor footnote — it's a hard platform boundary.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Hardware &amp; Limits</span><span>~5 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">x86 is a shared instruction set, but SMM's behavior sits largely in chipset and firmware territory, not in the CPU instruction set itself &mdash; which means Intel and AMD, despite both building x86-compatible processors, implement meaningful parts of this layer differently.</p>
+
+    <h2 style="font-size:1.7rem;">Where the differences show up</h2>
+    <p>Public discussion of this category has specifically pointed to differences in how interrupts and SMI handling behave between Intel and AMD platforms. Which hardware events can generate an SMI, how the chipset routes them, and how consistently a given trigger fires across different motherboard generations from the same vendor can all vary &mdash; sometimes significantly, sometimes in ways that only show up after extensive testing on real hardware.</p>
+
+    <div class="pullquote">
+      "Works on my motherboard" has never meant less, in any category of PC software, than it does here.
+    </div>
+
+    <h2 style="font-size:1.7rem;">Why this isn't just an inconvenience</h2>
+    <p>For most software, a platform quirk means a feature works a little differently or needs a small compatibility patch. Here, the stakes are higher: the firmware placement and flashing process described in <a href="how-smm-cheats-work.html">how SMM cheats actually work</a> interacts directly with the specific chipset's firmware expectations. A technique built and tested against one vendor's platform carries real risk if applied naively to the other, compounding the brick risk discussed in <a href="risks-and-limits.html">risks &amp; limits</a>.</p>
+
+    <h2 style="font-size:1.7rem;">Why this caps how broadly any single approach spreads</h2>
+    <div class="callout">
+      <span class="label">A natural ceiling</span>
+      <p>Because a working approach on an Intel platform isn't guaranteed to transfer to AMD without separate, dedicated work &mdash; and vice versa &mdash; this category tends to fragment by platform rather than consolidate into one universal technique. That fragmentation is itself a limiting factor on how widely any one implementation can realistically spread, a theme explored further in <a href="why-this-stays-niche.html">why SMM cheating stays niche</a>.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="risks-and-limits.html"><span class="cat">Hardware</span><h4>Risks &amp; Limits</h4></a>
+      <a href="bios-vendors-compared.html"><span class="cat">Hardware</span><h4>BIOS Vendors Compared</h4></a>
+      <a href="why-this-stays-niche.html"><span class="cat">Reference</span><h4>Why This Stays Niche</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

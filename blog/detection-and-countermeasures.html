@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can Anti-Cheat Detect SMM Cheats? The Current Debate | SMM Cheats</title>
+<meta name="description" content="What anti-cheat vendors have publicly claimed about detecting System Management Mode cheats, what researchers propose as countermeasures, and where the public debate actually stands.">
+<meta name="claude:search" content="Article summarizing the public debate over whether anti-cheat systems can detect System Management Mode (SMM) game cheats, including a FACEIT representative's public detection claim and researcher-proposed countermeasures like timing/cache anomaly analysis and SPI NOR flash inspection. Neutral, descriptive, part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/detection-and-countermeasures.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Can Anti-Cheat Detect SMM Cheats? The Current Debate",
+  "description": "What anti-cheat vendors have publicly claimed about detecting SMM cheats, what researchers propose as countermeasures, and where the public debate actually stands.",
+  "about": ["anti-cheat detection", "SMM cheat countermeasures", "firmware security"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+    {"@type":"ListItem","position":2,"name":"Articles","item":"https://smm-cheats.com/blog/"},
+    {"@type":"ListItem","position":3,"name":"Detection & Countermeasures","item":"https://smm-cheats.com/blog/detection-and-countermeasures.html"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Has anyone publicly claimed to detect SMM cheats?","acceptedAnswer":{"@type":"Answer","text":"Yes. In public discussion on Reddit's r/FACEITcom, a FACEIT representative stated the company has had detections for this category for years, while other users in the same discussion argued that newer public frameworks and board-level vulnerabilities can still evade basic checks. Both positions are part of the same ongoing public debate."}},
+    {"@type":"Question","name":"What countermeasures have researchers proposed for SMM cheats?","acceptedAnswer":{"@type":"Answer","text":"Researchers have pointed to timing and cache anomaly analysis, which can reveal the performance signature left behind when execution is diverted into SMM, and direct inspection of a system's SPI NOR flash chip to check firmware integrity against a known-good baseline."}}
+  ]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL FIELD GUIDE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Articles</a> / Detection &amp; Countermeasures</p>
+    <p class="eyebrow">// detection &middot; 05</p>
+    <h1 class="page-title">Can It Be Detected?</h1>
+    <p class="page-dek">The honest answer is contested, in public, by people with direct knowledge of both sides. Here's what's actually been said, by whom, without picking a winner.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Detection</span><span>~7 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">Because SMM code runs below the operating system entirely, as established in <a href="what-is-smm.html">what is SMM</a>, conventional user-mode and kernel-mode anti-cheat scanning cannot directly inspect it &mdash; that part isn't in dispute. What is disputed is whether that gap is actually exploitable in practice, and whether other signals outside direct inspection can still catch it.</p>
+
+    <h2 style="font-size:1.7rem;">The vendor side of the argument</h2>
+    <p>In public discussion on the r/FACEITcom subreddit, a representative identifying themselves as being from FACEIT stated that the company has had detection capability for this category for years. That's a specific, on-the-record claim from a major competitive anti-cheat provider, and it should be weighed as such &mdash; not dismissed, but also not independently verifiable from the outside without more detail than was publicly given.</p>
+
+    <h2 style="font-size:1.7rem;">The counter-argument</h2>
+    <p>In the same public discussion, other users pushed back, arguing that newer public frameworks and previously unaddressed board-level vulnerabilities can still slip past basic checks. This isn't a fringe position dismissing the vendor outright &mdash; it's a reasonable technical point that detection is rarely a single switch that's either "solved" or "broken." A vendor can genuinely detect known, previously analyzed implementations while a sufficiently different or newly modified approach goes unrecognized, and both of those things can be true about the same anti-cheat product at the same time.</p>
+
+    <div class="pullquote">
+      "We can detect it" and "it can still get through" are not actually contradictory claims &mdash; they describe the same arms race from two different vantage points.
+    </div>
+
+    <h2 style="font-size:1.7rem;">What detection outside the OS can actually look at</h2>
+    <p>Because SMM execution has to pause the rest of the system while it runs, it isn't entirely free of observable side effects &mdash; it just isn't observable from inside the environment it's hiding from. Two approaches researchers have pointed to:</p>
+    <ul class="plain">
+      <li><strong>Timing and cache anomaly analysis</strong> &mdash; every SMI entry forces the processor to stop, save state, run the SMM handler, and resume, which takes measurable time and disturbs the CPU cache in ways that differ from normal execution. Frequent or unusual SMI activity can, in principle, show up as a detectable performance signature, even without any visibility into what the SMM code itself actually did.</li>
+      <li><strong>SPI NOR flash inspection</strong> &mdash; directly reading the physical flash chip that stores a motherboard's firmware and comparing it against a known-good image can reveal whether the firmware has been modified at all, independent of whatever that modification does once it's running.</li>
+    </ul>
+
+    <h2 style="font-size:1.7rem;">Why this remains genuinely unresolved</h2>
+    <div class="callout">
+      <span class="label">The honest state of the debate</span>
+      <p>There's no single, settled answer to "can SMM cheats be detected," and anyone presenting one with total confidence &mdash; in either direction &mdash; is overstating what's publicly known. What's actually true is narrower: specific, previously studied implementations can likely be flagged by vendors who've invested in researching this category specifically, side-channel signals like timing and flash integrity checks offer a path that doesn't depend on OS-level visibility at all, and the hardware-specific, brick-risk-laden nature of this category (see <a href="risks-and-limits.html">risks &amp; limits</a>) naturally limits how widely any single undetected approach can spread before it's noticed and studied.</p>
+    </div>
+
+    <p>That combination &mdash; narrow applicability, real physical risk, and a widening set of side-channel detection techniques &mdash; is a more accurate picture than either "it's unbeatable" or "it's already a solved problem." Both of those framings get repeated in public discussion; neither fully matches what's actually been demonstrated.</p>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="risks-and-limits.html"><span class="cat">Limits</span><h4>Risks &amp; Limits</h4></a>
+      <a href="research-ecosystem.html"><span class="cat">The Research</span><h4>The Public Research Ecosystem</h4></a>
+      <a href="what-is-smm.html"><span class="cat">Architecture</span><h4>What Is System Management Mode?</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral resource documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

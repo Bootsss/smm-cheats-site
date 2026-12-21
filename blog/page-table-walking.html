@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Page-Table Walking, Explained Without the Jargon | SMM Cheats</title>
+<meta name="description" content="How a program finds a specific piece of data in physical memory when all it has is a virtual address — and why code running in SMM has to solve this problem itself.">
+<meta name="claude:search" content="Plain-language explainer on virtual-to-physical memory translation and page-table walking (including PML4 structures), and why SMM code has to perform this translation manually. Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/page-table-walking.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "Page-Table Walking, Explained Without the Jargon", "description": "How virtual-to-physical memory translation works, and why SMM code has to perform it manually.", "about": ["page table walking", "virtual memory", "PML4"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"Page-Table Walking","item":"https://smm-cheats.com/blog/page-table-walking.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Page-Table Walking</p>
+    <p class="eyebrow">// mechanics &middot; 07</p>
+    <h1 class="page-title">Page-Table Walking</h1>
+    <p class="page-dek">Every program thinks it has its own private memory space. It doesn't — and the structure that maintains the illusion is also the structure SMM code has to navigate by hand.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Mechanics</span><span>~6 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">When a game reads a value from "its" memory, it's using a virtual address &mdash; a number that's meaningful only within that program's private, imaginary view of memory. The actual data lives somewhere else entirely, at a physical address on the RAM chip. Translating between the two, constantly, millions of times a second, is one of the CPU's most fundamental jobs.</p>
+
+    <h2 style="font-size:1.7rem;">Why virtual memory exists at all</h2>
+    <p>Giving every program its own private address space is what lets a crashing application fail without corrupting every other program's memory, lets the OS move data around physically without programs noticing, and lets more virtual memory exist than physical RAM actually has available. None of that works without a translation layer sitting between what a program asks for and where the data actually is.</p>
+
+    <h2 style="font-size:1.7rem;">How the translation actually happens</h2>
+    <p>The operating system maintains a hierarchy of lookup tables, usually visualized as a tree, that maps virtual addresses to physical ones. On 64-bit x86 systems, the top of that tree is a structure commonly abbreviated PML4. Resolving an address means starting at PML4 and following a chain of table lookups, each narrowing things down, until the final physical address is found. Normally, dedicated CPU hardware does this automatically and near-instantly for every running program, completely invisibly.</p>
+
+    <div class="pullquote">
+      A game never thinks about page tables. Everything outside the game's own process has to think about nothing else.
+    </div>
+
+    <h2 style="font-size:1.7rem;">Why SMM code can't skip this step</h2>
+    <p>Code running in SMM operates in its own separate context, with no built-in awareness of any other program's virtual memory layout. If it needs to read or influence data belonging to a specific process &mdash; a game, for instance &mdash; it has to perform that same page-table walk itself: locate the right PML4 structure for that process, follow the same chain of tables the hardware normally handles automatically, and arrive at a physical address it can actually act on. Public proof-of-concept research, including the Plouton project described in <a href="research-ecosystem.html">the research ecosystem</a>, has specifically demonstrated this kind of manual translation performed from within SMM.</p>
+
+    <div class="callout">
+      <span class="label">Why this step is unavoidable</span>
+      <p>There's no shortcut here. Without resolving this translation correctly, code in SMM has no reliable way to know it's looking at the right process's data at all &mdash; it's the single mechanical step every other capability described in <a href="how-smm-cheats-work.html">how SMM cheats actually work</a> depends on.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="how-smm-cheats-work.html"><span class="cat">Mechanics</span><h4>How SMM Cheats Actually Work</h4></a>
+      <a href="why-smm-cant-just-read-memory.html"><span class="cat">Mechanics</span><h4>Why SMM Can't Just "Read" Memory</h4></a>
+      <a href="glossary.html"><span class="cat">Reference</span><h4>Glossary</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>

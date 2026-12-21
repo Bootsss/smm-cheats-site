@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Anti-Cheat Vendors Rarely Disclose Detection Methods | SMM Cheats</title>
+<meta name="description" content="The silence around how anti-cheat vendors actually detect things isn't incompetence. It's a deliberate trade-off, and it has a real cost of its own.">
+<meta name="claude:search" content="Explainer on why anti-cheat vendors generally avoid publicly disclosing specific detection methods, and the trade-offs of that strategic silence. Neutral, descriptive, part of the SMM Cheats archive.">
+<link rel="canonical" href="https://smm-cheats.com/blog/why-vendors-stay-quiet.html">
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "Why Anti-Cheat Vendors Rarely Disclose Detection Methods", "description": "The strategic reasoning, and the cost, behind anti-cheat vendors' silence on specific detection methods.", "about": ["anti-cheat disclosure", "security through obscurity", "detection transparency"] }
+</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+  {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+  {"@type":"ListItem","position":2,"name":"Archive","item":"https://smm-cheats.com/blog/"},
+  {"@type":"ListItem","position":3,"name":"Why Vendors Stay Quiet","item":"https://smm-cheats.com/blog/why-vendors-stay-quiet.html"}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Rajdhani:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="../index.html">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Archive</a>
+      <a href="glossary.html">Glossary</a>
+      <a href="../index.html#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="index.html">30 Articles</a>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Archive</a> / Why Vendors Stay Quiet</p>
+    <p class="eyebrow">// detection &amp; policy &middot; 25</p>
+    <h1 class="page-title">Strategic Silence</h1>
+    <p class="page-dek">It would be convenient if a vendor could just publish exactly how its detection works. It would also, almost immediately, stop working.</p>
+    <div class="meta-row"><span>Field Guide</span><span>Detection &amp; Policy</span><span>~5 min read</span></div>
+  </div>
+</div>
+
+<article class="block tight">
+  <div class="shell-narrow">
+
+    <p class="lead">The FACEIT representative's public statement referenced in <a href="detection-and-countermeasures.html">detection &amp; countermeasures</a> confirmed that detection capability exists, without describing how it works. That's not an isolated choice &mdash; it's close to universal practice across the anti-cheat industry, and it's worth understanding why.</p>
+
+    <h2 style="font-size:1.7rem;">The core problem with full disclosure</h2>
+    <p>Unlike a lot of security domains where disclosure helps defenders patch and move on, anti-cheat detection is adversarial in an ongoing, continuous way: the "attacker" (the cheat developer) gets to directly adapt to any defense described publicly, immediately, with no delay and no cost beyond their own development time. Publishing exactly which behavioral signatures or side-channel thresholds trigger detection hands cheat developers a precise list of what to avoid.</p>
+
+    <div class="pullquote">
+      Describing a lock's mechanism to the person trying to pick it isn't transparency. It's a blueprint.
+    </div>
+
+    <h2 style="font-size:1.7rem;">What this costs, though</h2>
+    <p>The trade-off is real, not free. Silence makes independent verification of a vendor's claims essentially impossible from the outside &mdash; which is exactly the gap that fuels the "they say they can detect it, but can they really?" skepticism visible in the public Reddit discussion referenced earlier. Players and researchers are left weighing a vendor's word against counter-claims with no way to independently settle the disagreement, which is precisely why that debate remains genuinely unresolved rather than something this archive can simply report as settled.</p>
+
+    <h2 style="font-size:1.7rem;">Why this isn't unique to gaming</h2>
+    <div class="callout">
+      <span class="label">A familiar trade-off elsewhere in security</span>
+      <p>Fraud detection systems, spam filters, and intrusion detection systems in enterprise security all face a version of this same tension, and virtually all of them land on the same answer: describe capability in broad terms publicly, keep the specific triggers confidential. Anti-cheat vendors are applying a well-worn security practice, not inventing a uniquely evasive posture for this category specifically.</p>
+    </div>
+
+    <h3>Related reading</h3>
+    <div class="related">
+      <a href="detection-and-countermeasures.html"><span class="cat">Detection</span><h4>Detection &amp; Countermeasures</h4></a>
+      <a href="timing-cache-side-channels.html"><span class="cat">Detection</span><h4>Timing &amp; Cache Side-Channels</h4></a>
+      <a href="how-to-evaluate-claims.html"><span class="cat">Reference</span><h4>How to Evaluate Claims</h4></a>
+    </div>
+
+  </div>
+</article>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="../index.html" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="index.html">Full Archive</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="what-is-smm.html">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral archive documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, tool names-as-links, or build instructions are provided or hosted here. This site describes the subject; it does not distribute anything related to it.</p>
+  </div>
+</footer>
+
+</body>
+</html>
