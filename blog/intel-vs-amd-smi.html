@@ -22,7 +22,37 @@
 <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "Intel vs. AMD: Why SMI Behavior Isn't Portable", "description": "Platform-specific differences in SMI handling between Intel and AMD, and why that limits portability of SMM-based techniques.", "about": ["Intel vs AMD", "SMI behavior", "platform dependence"] }
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Intel vs. AMD: Why SMI Behavior Isn't Portable",
+  "description": "Platform-specific differences in SMI handling between Intel and AMD, and why that limits portability of SMM-based techniques.",
+  "about": [
+    "Intel vs AMD",
+    "SMI behavior",
+    "platform dependence"
+  ],
+  "image": "https://smm-cheats.com/og-image.png",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "SMM Cheats",
+    "url": "https://smm-cheats.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SMM Cheats",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smm-cheats.com/favicon-32x32.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smm-cheats.com/blog/intel-vs-amd-smi"
+  }
+}
 </script>
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -67,7 +97,7 @@
     <p class="lead">x86 is a shared instruction set, but SMM's behavior sits largely in chipset and firmware territory, not in the CPU instruction set itself &mdash; which means Intel and AMD, despite both building x86-compatible processors, implement meaningful parts of this layer differently.</p>
 
     <h2 style="font-size:1.7rem;">Where the differences show up</h2>
-    <p>Public discussion of this category has specifically pointed to differences in how interrupts and SMI handling behave between Intel and AMD platforms. Which hardware events can generate an SMI, how the chipset routes them, and how consistently a given trigger fires across different motherboard generations from the same vendor can all vary &mdash; sometimes significantly, sometimes in ways that only show up after extensive testing on real hardware.</p>
+    <p>Public discussion of this category has specifically pointed to differences in how interrupts and SMI handling behave between Intel and AMD platforms. Which hardware events can generate an SMI, how the chipset routes them, and how consistently a given trigger fires across different motherboard generations from the same vendor can all vary &mdash; sometimes significantly, sometimes in ways that only show up after extensive testing on real hardware. The authoritative, if dense, primary sources are each vendor's own documentation: Intel's <a href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html" rel="noopener noreferrer">Software Developer's Manual</a> and AMD's <a href="https://www.amd.com/content/dam/amd/en/documents/processor-tech-docs/programmer-references/24593.pdf" rel="noopener noreferrer">AMD64 Architecture Programmer's Manual, Volume 2</a>.</p>
 
     <div class="pullquote">
       "Works on my motherboard" has never meant less, in any category of PC software, than it does here.

@@ -4,6 +4,15 @@
 
 This is a descriptive reference, not advocacy for or against cheating or any anti-cheat vendor. Start with [What Is System Management Mode?](https://smm-cheats.com/blog/what-is-smm) if you are new to the topic.
 
+## Category Overviews
+
+- [Architecture](https://smm-cheats.com/blog/category/architecture): The CPU privilege model and firmware foundations this category depends on.
+- [Mechanics](https://smm-cheats.com/blog/category/mechanics): How the architecture gets applied to a running game, conceptually.
+- [Research & History](https://smm-cheats.com/blog/category/research-history): The public record — Plouton, Disobey, LoJax, and the enterprise security history that preceded gaming use.
+- [Hardware & Limits](https://smm-cheats.com/blog/category/hardware-limits): What actually constrains this category in practice, platform by platform.
+- [Detection & Policy](https://smm-cheats.com/blog/category/detection-policy): What's being done about it, what's being claimed, and the difference between the two.
+- [Reference](https://smm-cheats.com/blog/category/reference): Glossary, FAQ, legal/policy landscape, and a framework for evaluating claims critically.
+
 ## Architecture
 
 - [What Is System Management Mode?](https://smm-cheats.com/blog/what-is-smm): The CPU execution layer that runs beneath every OS and hypervisor, and why code there is invisible from above.

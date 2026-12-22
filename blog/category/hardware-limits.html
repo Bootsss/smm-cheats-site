@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hardware &amp; Limits — What Actually Constrains SMM Cheating | SMM Cheats</title>
+<meta name="description" content="Intel vs. AMD platform differences, dual-BIOS recoverability, laptops vs. desktops, and BIOS vendor fragmentation: the practical, hardware-dependent limits that keep this category narrow.">
+<meta name="claude:search" content="Category hub page for the \"Hardware &amp; Limits\" section of the SMM Cheats archive, listing its articles with an original framing introduction. Part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/category/hardware-limits">
+<meta property="og:title" content="Hardware &amp; Limits — What Actually Constrains SMM Cheating | SMM Cheats">
+<meta property="og:description" content="Intel vs. AMD platform differences, dual-BIOS recoverability, laptops vs. desktops, and BIOS vendor fragmentation: the practical, hardware-dependent limits that keep this category narrow.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smm-cheats.com/blog/category/hardware-limits">
+<meta property="og:image" content="https://smm-cheats.com/og-image.png">
+<meta property="og:site_name" content="SMM Cheats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hardware &amp; Limits — What Actually Constrains SMM Cheating | SMM Cheats">
+<meta name="twitter:description" content="Intel vs. AMD platform differences, dual-BIOS recoverability, laptops vs. desktops, and BIOS vendor fragmentation: the practical, hardware-dependent limits that keep this category narrow.">
+<meta name="twitter:image" content="https://smm-cheats.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Rajdhani:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Hardware & Limits — SMM Cheats",
+  "description": "Intel vs. AMD platform differences, dual-BIOS recoverability, laptops vs. desktops, and BIOS vendor fragmentation: the practical, hardware-dependent limits that keep this category narrow.",
+  "url": "https://smm-cheats.com/blog/category/hardware-limits",
+  "isPartOf": { "@type": "WebSite", "name": "SMM Cheats", "url": "https://smm-cheats.com/" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "https://smm-cheats.com/blog/risks-and-limits" },
+      { "@type": "ListItem", "position": 2, "url": "https://smm-cheats.com/blog/intel-vs-amd-smi" },
+      { "@type": "ListItem", "position": 3, "url": "https://smm-cheats.com/blog/dual-bios-flashback" },
+      { "@type": "ListItem", "position": 4, "url": "https://smm-cheats.com/blog/laptops-vs-desktops" },
+      { "@type": "ListItem", "position": 5, "url": "https://smm-cheats.com/blog/bios-vendors-compared" }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+    {"@type":"ListItem","position":2,"name":"Articles","item":"https://smm-cheats.com/blog/"},
+    {"@type":"ListItem","position":3,"name":"Hardware & Limits","item":"https://smm-cheats.com/blog/category/hardware-limits"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
+  </div>
+</header>
+
+<div class="archive-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / Hardware &amp; Limits</p>
+    <p class="eyebrow">// category 04</p>
+    <h1 class="page-title">Hardware &amp; Limits</h1>
+    <p class="page-dek">What actually constrains this category in practice, platform by platform.</p>
+  </div>
+</div>
+
+<div class="shell">
+<div class="archive-layout">
+
+  <nav class="archive-rail" aria-label="Categories">
+    <a href="/blog/category/architecture">Architecture</a>
+    <a href="/blog/category/mechanics">Mechanics</a>
+    <a href="/blog/category/research-history">Research &amp; History</a>
+    <a href="/blog/category/hardware-limits">Hardware &amp; Limits</a>
+    <a href="/blog/category/detection-policy">Detection &amp; Policy</a>
+    <a href="/blog/category/reference">Reference</a>
+  </nav>
+
+  <div>
+
+    <article class="block tight" style="padding-top:0;">
+      <div class="shell-narrow" style="padding:0 0 1.5rem;">
+        <p>This category covers why SMM cheating doesn't scale the way a conventional software cheat does. The underlying techniques are chipset- and firmware-specific, which means a working approach on one Intel platform often doesn't transfer to AMD, one motherboard generation, or one BIOS vendor's implementation. It also covers what's actually at stake when something goes wrong: the real, hardware-level risk of a bad firmware flash, and why that risk looks completely different on an enthusiast desktop with dual BIOS than it does on a locked-down laptop or prebuilt.</p>
+      </div>
+    </article>
+
+    <section class="cat-section" id="hardware">
+      <div class="article-rows">
+        <a class="article-row" href="/blog/risks-and-limits"><span class="ar-n">16</span><span><span class="ar-title">Risks &amp; Limits</span><span class="ar-dek">Hardware dependence, OS-version fragility, and the real risk of bricking a motherboard.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="/blog/intel-vs-amd-smi"><span class="ar-n">17</span><span><span class="ar-title">Intel vs. AMD: Why SMI Behavior Isn't Portable</span><span class="ar-dek">The chipset-level differences that mean a technique on one platform often doesn't transfer to the other.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="/blog/dual-bios-flashback"><span class="ar-n">18</span><span><span class="ar-title">Dual BIOS and Flashback: The Safety Nets That Decide Recoverability</span><span class="ar-dek">What actually determines whether a bad firmware flash is a five-minute fix or a dead motherboard.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="/blog/laptops-vs-desktops"><span class="ar-n">19</span><span><span class="ar-title">Why Laptops and Prebuilts Are a Different Problem Than DIY Desktops</span><span class="ar-dek">Locked-down firmware and vendor restrictions change this category's math entirely outside the enthusiast desktop world.</span></span><span class="ar-tag">4 min</span></a>
+        <a class="article-row" href="/blog/bios-vendors-compared"><span class="ar-n">20</span><span><span class="ar-title">BIOS Vendors Compared: AMI, Insyde and Phoenix</span><span class="ar-dek">The three firms behind most PC firmware, and how their different approaches affect this entire category.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    
+    </section>
+
+    <p style="margin-top:2rem;"><a href="/blog/">&amp;larr; Back to the full archive</a></p>
+
+  </div>
+</div>
+</div>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral resource documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, or build instructions are provided or hosted here. Where a commercial provider already operates publicly, this site may link to it for researcher and reader transparency &mdash; that is not an endorsement, and this site sells nothing itself.</p>
+  </div>
+</footer>
+
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

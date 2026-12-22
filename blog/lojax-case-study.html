@@ -22,7 +22,37 @@
 <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">
-{ "@context": "https://schema.org", "@type": "BlogPosting", "headline": "LoJax: The First In-the-Wild UEFI Implant, and What It Proved", "description": "What LoJax was, how it was discovered, and why it mattered to firmware security research broadly.", "about": ["LoJax", "UEFI implant", "firmware persistence"] }
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "LoJax: The First In-the-Wild UEFI Implant, and What It Proved",
+  "description": "What LoJax was, how it was discovered, and why it mattered to firmware security research broadly.",
+  "about": [
+    "LoJax",
+    "UEFI implant",
+    "firmware persistence"
+  ],
+  "image": "https://smm-cheats.com/og-image.png",
+  "datePublished": "2026-12-22",
+  "dateModified": "2026-12-22",
+  "author": {
+    "@type": "Organization",
+    "name": "SMM Cheats",
+    "url": "https://smm-cheats.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "SMM Cheats",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smm-cheats.com/favicon-32x32.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://smm-cheats.com/blog/lojax-case-study"
+  }
+}
 </script>
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
@@ -64,7 +94,7 @@
 <article class="block tight">
   <div class="shell-narrow">
 
-    <p class="lead">In 2018, security researchers at ESET published findings on what they identified as the first UEFI rootkit discovered actively deployed in the wild, rather than demonstrated only as a research proof-of-concept. They named it LoJax, and attributed it to the group commonly tracked as Sednet or APT28.</p>
+    <p class="lead">In 2018, <a href="https://www.eset.com/blog/en/research/lojax-first-uefi-rootkit-found-wild-courtesy-sednit-group/" rel="noopener noreferrer">security researchers at ESET published findings</a> on what they identified as the first UEFI rootkit discovered actively deployed in the wild, rather than demonstrated only as a research proof-of-concept. They named it LoJax, and attributed it to the group commonly tracked as Sednet or APT28.</p>
 
     <h2 style="font-size:1.7rem;">What made it significant</h2>
     <p>Proof-of-concept UEFI attacks had existed in research circles before LoJax. What LoJax demonstrated was that the gap between "theoretically possible" and "actually used against real targets" had closed. It modified a target's UEFI firmware directly, giving the implant the ability to survive a full operating system reinstall or even a hard drive replacement &mdash; because the malicious code lived in the firmware, not on the drive the OS was reinstalled onto.</p>

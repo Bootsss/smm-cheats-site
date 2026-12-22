@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanics — How SMM Cheats Actually Work | SMM Cheats</title>
+<meta name="description" content="Firmware placement, SMI triggers, page-table walking, and input/audio path manipulation: how the architecture described elsewhere in this archive gets applied to a running game, conceptually.">
+<meta name="claude:search" content="Category hub page for the \"Mechanics\" section of the SMM Cheats archive, listing its articles with an original framing introduction. Part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/category/mechanics">
+<meta property="og:title" content="Mechanics — How SMM Cheats Actually Work | SMM Cheats">
+<meta property="og:description" content="Firmware placement, SMI triggers, page-table walking, and input/audio path manipulation: how the architecture described elsewhere in this archive gets applied to a running game, conceptually.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smm-cheats.com/blog/category/mechanics">
+<meta property="og:image" content="https://smm-cheats.com/og-image.png">
+<meta property="og:site_name" content="SMM Cheats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mechanics — How SMM Cheats Actually Work | SMM Cheats">
+<meta name="twitter:description" content="Firmware placement, SMI triggers, page-table walking, and input/audio path manipulation: how the architecture described elsewhere in this archive gets applied to a running game, conceptually.">
+<meta name="twitter:image" content="https://smm-cheats.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Rajdhani:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Mechanics — SMM Cheats",
+  "description": "Firmware placement, SMI triggers, page-table walking, and input/audio path manipulation: how the architecture described elsewhere in this archive gets applied to a running game, conceptually.",
+  "url": "https://smm-cheats.com/blog/category/mechanics",
+  "isPartOf": { "@type": "WebSite", "name": "SMM Cheats", "url": "https://smm-cheats.com/" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "https://smm-cheats.com/blog/how-smm-cheats-work" },
+      { "@type": "ListItem", "position": 2, "url": "https://smm-cheats.com/blog/page-table-walking" },
+      { "@type": "ListItem", "position": 3, "url": "https://smm-cheats.com/blog/input-path-manipulation" },
+      { "@type": "ListItem", "position": 4, "url": "https://smm-cheats.com/blog/audio-path-manipulation" },
+      { "@type": "ListItem", "position": 5, "url": "https://smm-cheats.com/blog/why-smm-cant-just-read-memory" }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+    {"@type":"ListItem","position":2,"name":"Articles","item":"https://smm-cheats.com/blog/"},
+    {"@type":"ListItem","position":3,"name":"Mechanics","item":"https://smm-cheats.com/blog/category/mechanics"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
+  </div>
+</header>
+
+<div class="archive-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / Mechanics</p>
+    <p class="eyebrow">// category 02</p>
+    <h1 class="page-title">Mechanics</h1>
+    <p class="page-dek">How the pieces actually combine into something that affects a running game, described conceptually.</p>
+  </div>
+</div>
+
+<div class="shell">
+<div class="archive-layout">
+
+  <nav class="archive-rail" aria-label="Categories">
+    <a href="/blog/category/architecture">Architecture</a>
+    <a href="/blog/category/mechanics">Mechanics</a>
+    <a href="/blog/category/research-history">Research &amp; History</a>
+    <a href="/blog/category/hardware-limits">Hardware &amp; Limits</a>
+    <a href="/blog/category/detection-policy">Detection &amp; Policy</a>
+    <a href="/blog/category/reference">Reference</a>
+  </nav>
+
+  <div>
+
+    <article class="block tight" style="padding-top:0;">
+      <div class="shell-narrow" style="padding:0 0 1.5rem;">
+        <p>Where the Architecture section explains the privilege layer itself, this section describes how that layer gets used in practice: how code gets placed so it runs during an SMI, how it locates a specific piece of data in physical memory starting only from a virtual address (page-table walking), and the two concrete effects most often discussed &mdash; input path manipulation for aim correction and audio path manipulation for an ESP-like information leak. Everything here is described at a conceptual level, consistent with the rest of this archive: no code, no build instructions, no firmware images.</p>
+      </div>
+    </article>
+
+    <section class="cat-section" id="mechanics">
+      <div class="article-rows">
+        <a class="article-row" href="/blog/how-smm-cheats-work"><span class="ar-n">06</span><span><span class="ar-title">How SMM Cheats Actually Work</span><span class="ar-dek">Firmware placement, SMI triggers, page-table walking, and altering input and audio paths from below the OS.</span></span><span class="ar-tag">8 min</span></a>
+        <a class="article-row" href="/blog/page-table-walking"><span class="ar-n">07</span><span><span class="ar-title">Page-Table Walking, Explained Without the Jargon</span><span class="ar-dek">How a program finds a specific piece of data in physical memory when all it has is a virtual address.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="/blog/input-path-manipulation"><span class="ar-n">08</span><span><span class="ar-title">Input Path Manipulation: The SMM Route to Aim Correction</span><span class="ar-dek">Why altering mouse data from below the OS produces the same effect as a conventional aimbot, through a different door.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="/blog/audio-path-manipulation"><span class="ar-n">09</span><span><span class="ar-title">Audio Path Manipulation: Sound-Based Information Leaks</span><span class="ar-dek">How altering audio data creates an ESP-like effect without ever touching visuals or aim.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="/blog/why-smm-cant-just-read-memory"><span class="ar-n">10</span><span><span class="ar-title">Why SMM Code Can't Just "Read" a Game Like a Debugger Can</span><span class="ar-dek">The translation problem every SMM cheat has to solve before it can do anything useful at all.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    
+    </section>
+
+    <p style="margin-top:2rem;"><a href="/blog/">&amp;larr; Back to the full archive</a></p>
+
+  </div>
+</div>
+</div>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral resource documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, or build instructions are provided or hosted here. Where a commercial provider already operates publicly, this site may link to it for researcher and reader transparency &mdash; that is not an endorsement, and this site sells nothing itself.</p>
+  </div>
+</footer>
+
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

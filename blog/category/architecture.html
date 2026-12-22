@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Architecture — CPU Privilege Model &amp; Firmware Foundations | SMM Cheats</title>
+<meta name="description" content="The x86 privilege ring model, System Management Interrupts, and the BIOS-to-UEFI shift: the structural foundations every other article in this archive builds on.">
+<meta name="claude:search" content="Category hub page for the \"Architecture\" section of the SMM Cheats archive, listing its articles with an original framing introduction. Part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/category/architecture">
+<meta property="og:title" content="Architecture — CPU Privilege Model &amp; Firmware Foundations | SMM Cheats">
+<meta property="og:description" content="The x86 privilege ring model, System Management Interrupts, and the BIOS-to-UEFI shift: the structural foundations every other article in this archive builds on.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smm-cheats.com/blog/category/architecture">
+<meta property="og:image" content="https://smm-cheats.com/og-image.png">
+<meta property="og:site_name" content="SMM Cheats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Architecture — CPU Privilege Model &amp; Firmware Foundations | SMM Cheats">
+<meta name="twitter:description" content="The x86 privilege ring model, System Management Interrupts, and the BIOS-to-UEFI shift: the structural foundations every other article in this archive builds on.">
+<meta name="twitter:image" content="https://smm-cheats.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Rajdhani:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Architecture — SMM Cheats",
+  "description": "The x86 privilege ring model, System Management Interrupts, and the BIOS-to-UEFI shift: the structural foundations every other article in this archive builds on.",
+  "url": "https://smm-cheats.com/blog/category/architecture",
+  "isPartOf": { "@type": "WebSite", "name": "SMM Cheats", "url": "https://smm-cheats.com/" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "https://smm-cheats.com/blog/what-is-smm" },
+      { "@type": "ListItem", "position": 2, "url": "https://smm-cheats.com/blog/privilege-rings-explained" },
+      { "@type": "ListItem", "position": 3, "url": "https://smm-cheats.com/blog/smi-explained" },
+      { "@type": "ListItem", "position": 4, "url": "https://smm-cheats.com/blog/uefi-vs-legacy-bios" },
+      { "@type": "ListItem", "position": 5, "url": "https://smm-cheats.com/blog/edk2-toolchain" }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+    {"@type":"ListItem","position":2,"name":"Articles","item":"https://smm-cheats.com/blog/"},
+    {"@type":"ListItem","position":3,"name":"Architecture","item":"https://smm-cheats.com/blog/category/architecture"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
+  </div>
+</header>
+
+<div class="archive-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / Architecture</p>
+    <p class="eyebrow">// category 01</p>
+    <h1 class="page-title">Architecture</h1>
+    <p class="page-dek">The CPU privilege model and firmware foundations that make this category possible in the first place.</p>
+  </div>
+</div>
+
+<div class="shell">
+<div class="archive-layout">
+
+  <nav class="archive-rail" aria-label="Categories">
+    <a href="/blog/category/architecture">Architecture</a>
+    <a href="/blog/category/mechanics">Mechanics</a>
+    <a href="/blog/category/research-history">Research &amp; History</a>
+    <a href="/blog/category/hardware-limits">Hardware &amp; Limits</a>
+    <a href="/blog/category/detection-policy">Detection &amp; Policy</a>
+    <a href="/blog/category/reference">Reference</a>
+  </nav>
+
+  <div>
+
+    <article class="block tight" style="padding-top:0;">
+      <div class="shell-narrow" style="padding:0 0 1.5rem;">
+        <p>This section covers the structural facts everything else in the archive depends on: where System Management Mode actually sits in the x86 privilege model relative to the kernel and the hypervisor, what a System Management Interrupt is and how it transfers CPU execution, and how the industry-wide shift from legacy BIOS to UEFI made today's firmware-level tooling possible in the first place. Nothing here is specific to cheating &mdash; it's the same architecture every motherboard on the market implements for entirely unrelated reasons. Start here if you want the mechanical foundation before reading about how any of it gets applied.</p>
+      </div>
+    </article>
+
+    <section class="cat-section" id="architecture">
+      <div class="article-rows">
+        <a class="article-row" href="/blog/what-is-smm"><span class="ar-n">01</span><span><span class="ar-title">What Is System Management Mode?</span><span class="ar-dek">The CPU execution layer that runs beneath every OS and hypervisor, and why code there is invisible from above.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="/blog/privilege-rings-explained"><span class="ar-n">02</span><span><span class="ar-title">The x86 Privilege Ring Model, From Ring 3 to Ring -2</span><span class="ar-dek">A full map of every privilege layer in a modern computer, and where each one can and can't see.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="/blog/smi-explained"><span class="ar-n">03</span><span><span class="ar-title">Inside a System Management Interrupt</span><span class="ar-dek">What an SMI actually is, what can trigger one, and why the CPU treats it unlike any other interrupt.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="/blog/uefi-vs-legacy-bios"><span class="ar-n">04</span><span><span class="ar-title">UEFI vs. Legacy BIOS: Why Modern Firmware Made This Possible</span><span class="ar-dek">How the shift from BIOS to UEFI changed what firmware is capable of, for better and worse.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="/blog/edk2-toolchain"><span class="ar-n">05</span><span><span class="ar-title">EDK II and the Toolchain Behind Custom Firmware Modules</span><span class="ar-dek">The open-source framework the industry uses to build real UEFI firmware, and why it's the same one researchers reference.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    
+    </section>
+
+    <p style="margin-top:2rem;"><a href="/blog/">&amp;larr; Back to the full archive</a></p>
+
+  </div>
+</div>
+</div>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral resource documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, or build instructions are provided or hosted here. Where a commercial provider already operates publicly, this site may link to it for researcher and reader transparency &mdash; that is not an endorsement, and this site sells nothing itself.</p>
+  </div>
+</footer>
+
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

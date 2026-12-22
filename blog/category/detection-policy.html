@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detection &amp; Policy — Can Anti-Cheat Actually Catch This? | SMM Cheats</title>
+<meta name="description" content="The public debate over SMM-cheat detection, timing and cache side-channels, SPI flash inspection, Secure Boot/TPM/VBS/HVCI claims, and why anti-cheat vendors stay quiet about specifics.">
+<meta name="claude:search" content="Category hub page for the \"Detection &amp; Policy\" section of the SMM Cheats archive, listing its articles with an original framing introduction. Part of the SMM Cheats site.">
+<link rel="canonical" href="https://smm-cheats.com/blog/category/detection-policy">
+<meta property="og:title" content="Detection &amp; Policy — Can Anti-Cheat Actually Catch This? | SMM Cheats">
+<meta property="og:description" content="The public debate over SMM-cheat detection, timing and cache side-channels, SPI flash inspection, Secure Boot/TPM/VBS/HVCI claims, and why anti-cheat vendors stay quiet about specifics.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://smm-cheats.com/blog/category/detection-policy">
+<meta property="og:image" content="https://smm-cheats.com/og-image.png">
+<meta property="og:site_name" content="SMM Cheats">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Detection &amp; Policy — Can Anti-Cheat Actually Catch This? | SMM Cheats">
+<meta name="twitter:description" content="The public debate over SMM-cheat detection, timing and cache side-channels, SPI flash inspection, Secure Boot/TPM/VBS/HVCI claims, and why anti-cheat vendors stay quiet about specifics.">
+<meta name="twitter:image" content="https://smm-cheats.com/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&amp;family=Rajdhani:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Detection & Policy — SMM Cheats",
+  "description": "The public debate over SMM-cheat detection, timing and cache side-channels, SPI flash inspection, Secure Boot/TPM/VBS/HVCI claims, and why anti-cheat vendors stay quiet about specifics.",
+  "url": "https://smm-cheats.com/blog/category/detection-policy",
+  "isPartOf": { "@type": "WebSite", "name": "SMM Cheats", "url": "https://smm-cheats.com/" },
+  "mainEntity": {
+    "@type": "ItemList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "url": "https://smm-cheats.com/blog/detection-and-countermeasures" },
+      { "@type": "ListItem", "position": 2, "url": "https://smm-cheats.com/blog/timing-cache-side-channels" },
+      { "@type": "ListItem", "position": 3, "url": "https://smm-cheats.com/blog/spi-flash-inspection" },
+      { "@type": "ListItem", "position": 4, "url": "https://smm-cheats.com/blog/secure-boot-tpm-vbs-hvci" },
+      { "@type": "ListItem", "position": 5, "url": "https://smm-cheats.com/blog/why-vendors-stay-quiet" }
+    ]
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {"@type":"ListItem","position":1,"name":"Home","item":"https://smm-cheats.com/"},
+    {"@type":"ListItem","position":2,"name":"Articles","item":"https://smm-cheats.com/blog/"},
+    {"@type":"ListItem","position":3,"name":"Detection & Policy","item":"https://smm-cheats.com/blog/category/detection-policy"}
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav-row">
+    <a class="brand" href="/">SMM<span class="cut">/</span>CHEATS<small>TECHNICAL ARCHIVE</small></a>
+    <nav class="links">
+      <a href="/">Home</a>
+      <a href="/blog/">Archive</a>
+      <a href="/blog/glossary">Glossary</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+    <a class="nav-cta" href="/blog/">30 Articles</a>
+  </div>
+</header>
+
+<div class="archive-head">
+  <div class="shell">
+    <p class="breadcrumb"><a href="/">Home</a> / <a href="/blog/">Archive</a> / Detection &amp; Policy</p>
+    <p class="eyebrow">// category 05</p>
+    <h1 class="page-title">Detection &amp; Policy</h1>
+    <p class="page-dek">What's being done about it, what's being claimed about it, and the difference between the two.</p>
+  </div>
+</div>
+
+<div class="shell">
+<div class="archive-layout">
+
+  <nav class="archive-rail" aria-label="Categories">
+    <a href="/blog/category/architecture">Architecture</a>
+    <a href="/blog/category/mechanics">Mechanics</a>
+    <a href="/blog/category/research-history">Research &amp; History</a>
+    <a href="/blog/category/hardware-limits">Hardware &amp; Limits</a>
+    <a href="/blog/category/detection-policy">Detection &amp; Policy</a>
+    <a href="/blog/category/reference">Reference</a>
+  </nav>
+
+  <div>
+
+    <article class="block tight" style="padding-top:0;">
+      <div class="shell-narrow" style="padding:0 0 1.5rem;">
+        <p>This is the other side of the story: what's actually being done about SMM cheating, what's being claimed about it, and the difference between the two. It covers the genuinely unresolved public debate over whether anti-cheat can detect this category at all, the side-channel techniques (timing, cache behavior, SPI flash integrity) that don't depend on OS-level visibility, what security features like Secure Boot, TPM 2.0, VBS and HVCI do and don't actually protect against, and why vendors have strong, well-understood reasons to stay quiet about their specific detection methods.</p>
+      </div>
+    </article>
+
+    <section class="cat-section" id="detection">
+      <div class="article-rows">
+        <a class="article-row" href="/blog/detection-and-countermeasures"><span class="ar-n">21</span><span><span class="ar-title">Can Anti-Cheat Detect SMM Cheats?</span><span class="ar-dek">The public debate, both sides, stated plainly without declaring a winner.</span></span><span class="ar-tag">7 min</span></a>
+        <a class="article-row" href="/blog/timing-cache-side-channels"><span class="ar-n">22</span><span><span class="ar-title">Timing and Cache Side-Channels: Measuring What SMM Hides</span><span class="ar-dek">How SMM's own performance cost becomes a detection signal, even without visibility into what it did.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="/blog/spi-flash-inspection"><span class="ar-n">23</span><span><span class="ar-title">SPI NOR Flash Inspection: Checking Firmware Integrity From Outside</span><span class="ar-dek">A detection approach that doesn't rely on the operating system's view of the world at all.</span></span><span class="ar-tag">5 min</span></a>
+        <a class="article-row" href="/blog/secure-boot-tpm-vbs-hvci"><span class="ar-n">24</span><span><span class="ar-title">Secure Boot, TPM 2.0, VBS and HVCI: What They Actually Protect</span><span class="ar-dek">Four acronyms sellers love to claim compatibility with, and what each one genuinely does and doesn't cover.</span></span><span class="ar-tag">6 min</span></a>
+        <a class="article-row" href="/blog/why-vendors-stay-quiet"><span class="ar-n">25</span><span><span class="ar-title">Why Anti-Cheat Vendors Rarely Disclose Detection Methods</span><span class="ar-dek">The deliberate silence around detection isn't incompetence &mdash; it's strategy, and it has a cost of its own.</span></span><span class="ar-tag">5 min</span></a>
+      </div>
+    
+    </section>
+
+    <p style="margin-top:2rem;"><a href="/blog/">&amp;larr; Back to the full archive</a></p>
+
+  </div>
+</div>
+</div>
+
+<footer class="site">
+  <div class="shell">
+    <div class="footer-row">
+      <a class="brand" href="/" style="font-size:22px;">SMM<span class="cut">/</span>CHEATS</a>
+      <div class="foot-links">
+        <a href="/blog/">Full Archive</a>
+        <a href="/blog/glossary">Glossary</a>
+        <a href="/blog/what-is-smm">Start Here</a>
+      </div>
+    </div>
+    <p>A technical, side-neutral resource documenting System Management Mode (SMM) game cheating as a subject of public security research.</p>
+    <p>No firmware images, binaries, drivers, or build instructions are provided or hosted here. Where a commercial provider already operates publicly, this site may link to it for researcher and reader transparency &mdash; that is not an endorsement, and this site sells nothing itself.</p>
+  </div>
+</footer>
+
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
